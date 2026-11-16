@@ -64,6 +64,11 @@ The learner has demonstrated understanding of:
 - an active enrollment with 0% progress is a valid state;
 - revoking access does not inherently erase historical progress;
 - Course remains the owner of course structure such as modules and lessons, while Learning Progress owns a learner's completion of those lessons;
+- Notification owns notification delivery status and delivery-related work, not the underlying Enrollment or Course business fact;
+- enrollment remains active even when a confirmation email provider is unavailable;
+- retrying failed notification deliveries is a Notification responsibility and must have controlled limits and failure handling;
+- Course owns whether a course is published while Notification only informs learners about publication;
+- Kafka carries inter-service business events, whereas BullMQ schedules/manages Notification's internal delivery jobs and retries;
 - Search can contain a derived searchable representation while Course remains the authoritative owner;
 - if Course is published while Search is stale, the course is still published but temporarily not searchable;
 - Search catching up later is eventual consistency, not a switch from asynchronous to synchronous communication.
@@ -131,7 +136,8 @@ These are reinforcement areas, not blockers for the next curriculum concept.
 - completed the Course Service HLD concept check, including current-price vs historical-payment ownership, service-field ownership, and Course-authoritative/Search-stale reasoning;
 - completed the Enrollment Service HLD concept check, including access-entitlement ownership, free-access reasoning, and why Payment must not mutate Enrollment's database;
 - completed the Learning Progress Service HLD concept check, including active-enrollment/0%-progress reasoning, revoked-access/history separation, and ownership of Course vs Enrollment vs Progress vs Payment facts;
-- completed the Payment Service HLD concept check, including historical charged amount vs current course price, payment-success/enrollment-pending separation, direct-database coupling, and refund vs access ownership.
+- completed the Payment Service HLD concept check, including historical charged amount vs current course price, payment-success/enrollment-pending separation, direct-database coupling, and refund vs access ownership;
+- completed the Notification Service HLD concept check, including email-provider failure vs active enrollment, Course-authoritative publication vs notification delivery, and Kafka vs BullMQ roles.
 
 ## Assignment History
 
@@ -161,7 +167,8 @@ Completed and demonstrated inside 0.14 so far:
 5. Course Service responsibility, including course-management ownership, current price vs historical payment, separation from Enrollment/Progress/Payment, and Course-authoritative/Search-derived eventual consistency;
 6. Enrollment Service responsibility, including access-entitlement ownership, free access without Payment, and why Payment may trigger but must not own or directly mutate Enrollment state;
 7. Learning Progress Service responsibility, including lesson/course completion ownership, separation from Enrollment access state, valid active+0% state, and preservation of historical progress when access is revoked;
-8. Payment Service responsibility, including historical payment amount, refund ownership, distinction from current configured Course price, and separate Enrollment ownership.
+8. Payment Service responsibility, including historical payment amount, refund ownership, distinction from current configured Course price, and separate Enrollment ownership;
+9. Notification Service responsibility, including authoritative business fact vs notification delivery, failure-isolated email retries, and Kafka vs BullMQ roles.
 
 No implementation work has been performed.
 
@@ -203,11 +210,11 @@ raw problem -> actors/actions -> business question -> rules/data -> consistency 
 
 **Section 0.14 — First Collaborative Learning Platform HLD remains IN PROGRESS.**
 
-**Exact next teaching step for the next chat:** teach **Notification Service responsibility in the HLD** as one concept only.
+**Exact next teaching step for the next chat:** teach **File Service responsibility in the HLD** as one concept only.
 
-Begin with the need to notify a learner about a completed business action, but show that sending a message is a separate responsibility from the authoritative action itself. Explain email/in-app/push notifications simply, show what Notification owns and does not own, explain why a temporary email-delivery failure should not undo a successful payment or enrollment, and show the high-level benefit and tradeoff of asynchronous notification handling. End with understanding questions.
+Start with an instructor uploading course videos, PDFs, and thumbnails. Derive the distinction between Course Service owning the course structure/lesson references and File Service managing files/media and their storage/access lifecycle. Explain the difference between file bytes and metadata simply, along with conceptual ownership, security and unavailable-storage examples. Stay at HLD level; do not jump into S3 implementation or presigned-URL mechanics before their prerequisites. End with understanding questions.
 
-Do not introduce File Service or another HLD component until the learner answers and explicitly says `next`. No application implementation yet; Milestone 0 remains in progress.
+Do not introduce Search Service or another HLD component until the learner answers and explicitly says `next`. No application implementation yet; Milestone 0 remains in progress.
 
 ## Session Update Rule
 
