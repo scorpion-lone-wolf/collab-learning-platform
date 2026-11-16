@@ -94,6 +94,13 @@ Verified 0.14 concepts so far:
    - refund financial state is Payment-owned, while any resulting access revocation is Enrollment-owned;
    - temporary cross-service inconsistency requires reliable coordination and recovery, not merely an assumption that an event will arrive.
 
+9. **Notification Service responsibility**
+   - Notification owns message delivery and delivery status, not the business fact that caused a message;
+   - a successful enrollment remains ACTIVE even if its confirmation email cannot be sent immediately;
+   - Course remains authoritative for publishing state when Notification tells learners a course was published;
+   - Kafka carries cross-service business events, while BullMQ manages internal notification delivery work and retries;
+   - failed deliveries require controlled retries and recovery/investigation paths, not an assumption of automatic success.
+
 Previously established architecture foundations remain valid:
 
 - module boundary vs runtime/deployment boundary;
@@ -112,8 +119,8 @@ Previously established architecture foundations remain valid:
 Continue the established Milestone 0 lesson sequence exactly:
 
 - finish **0.14 — First Collaborative Learning Platform HLD** one HLD concept at a time under the depth-first teaching rule;
-  - next: Notification Service responsibility;
-  - then continue remaining major HLD components one at a time, including File, Search, Chat, and AI/RAG responsibilities and the important arrows/dependencies between them;
+  - next: File Service responsibility;
+  - then continue remaining major HLD components one at a time, including Search, Chat, and AI/RAG responsibilities and the important arrows/dependencies between them;
 - 0.15 — Service responsibility map;
 - 0.16 — First Architecture Decision Records;
 - 0.17 — Failure and operational thinking;
@@ -168,7 +175,10 @@ The learner has correctly reasoned that:
 - Course owns current pricing while Payment owns the historically charged amount, even after the instructor changes the price;
 - payment success and an enrollment not yet created are distinct service-owned facts;
 - financial refund facts belong to Payment while access revocation, if required, belongs to Enrollment;
-- direct Payment access to Enrollment's database would violate service ownership.
+- direct Payment access to Enrollment's database would violate service ownership;
+- an email-provider outage should not change a successful Enrollment to failed;
+- Notification owns notification delivery while Course owns publishing and Enrollment owns access;
+- Kafka carries cross-service events, and BullMQ manages Notification's internal delivery/retry jobs.
 
 Reinforcement for the next lessons: eventual consistency is the desired outcome, not an automatic guarantee; reliable messaging/retries/recovery will be needed to reach convergence after failures.
 
@@ -195,7 +205,7 @@ Sections **0.1 through 0.13 are complete as curriculum sections**.
 
 Section **0.14 — First Collaborative Learning Platform HLD remains IN PROGRESS**.
 
-The latest completed concept is **Payment Service responsibility in the HLD**. Enrollment Service, Learning Progress Service, and Payment Service concept checks have all passed.
+The latest completed concept is **Notification Service responsibility in the HLD**. Enrollment Service, Learning Progress Service, Payment Service, and Notification Service concept checks have passed.
 
 No implementation work has been performed, and Milestone 0 remains in progress.
 
@@ -205,7 +215,7 @@ No code/infrastructure action yet.
 
 Continue **0.14 — First Collaborative Learning Platform HLD** under the learner-specific depth-first rule.
 
-**Exact next teaching concept:** **Notification Service responsibility in the HLD**. Start with a learning-platform event such as course enrollment or payment completion and explain why delivery of email/push/in-app messages is a different business capability from the authoritative course, payment, or enrollment facts. Cover what Notification owns and does not own, the consequence of notification failure, and when asynchronous messaging helps at a high level. End with understanding questions. Do not introduce File or another HLD component until the learner answers and explicitly says `next`.
+**Exact next teaching concept:** **File Service responsibility in the HLD**. Begin with the real problem of uploading and accessing course resources (videos, PDFs, thumbnails). Derive the file/media capability, what File Service owns and does not own compared with Course Service, the distinction between object bytes and metadata/ownership, and high-level storage and failure concerns. Explain unfamiliar terms before use. End with an understanding check; do not move to Search or another HLD component until the learner answers and explicitly says `next`.
 
 Do not start application coding before the Milestone 0 assignment has been evaluated.
 
