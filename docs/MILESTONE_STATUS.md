@@ -17,7 +17,7 @@
 
 **Milestone 0 — Architecture Orientation and System HLD**
 
-**Status:** NOT STARTED — ready to restart at the beginning.
+**Status:** IN PROGRESS — Phase 1, Section 0.1, Concept 4 (reinforcement pending); no sections or milestones completed.
 
 ## Completed Milestones
 
@@ -29,13 +29,20 @@ No application or service implementation has started. The verified repository ro
 
 ## Learning / Architecture Work Completed in the New Run
 
-None credited yet. The learner explicitly requested a complete restart on **2026-12-03**. Previous conversation explanations and understanding checks are **not carried forward as completed curriculum progress**. The previous file versions remain in Git commit history if needed.
+The learner requested a full restart on **2026-12-03**. Pre-reset learning remains uncredited; previous versions remain in Git history.
 
-The existing authoritative curriculum and its teaching scope are unchanged.
+New-run progress as of **2026-12-19**:
+- Concept 1 — Why do we need software architecture? Verified (4/4).
+- Concept 2 — Scalability. Verified after reinforcement (initial 3.5/4).
+- Concept 3 — Vertical scaling. Verified (4.5/5; requirements-driven scaling correction explained).
+- Concept 4 — Horizontal scaling. Taught and assessed (5/6); reinforcement pending on capacity shortfall vs actual failures and non-proportional scaling. Demonstrated subtopics are recorded in `LEARNING_STATE.md`.
+- No application code, infrastructure, architecture artifacts, durable architecture decisions or milestone assignment.
+
+The authoritative curriculum and its teaching scope are unchanged.
 
 ## Still Pending
 
-Start **Milestone 0** from its first topic, following the master curriculum and teaching contract. Previous sections 0.1–0.14 are no longer marked complete.
+Continue **Milestone 0** in Section 0.1 following the master curriculum and teaching contract. No section is fully complete in the restarted run.
 
 Remaining section order:
 
@@ -69,6 +76,42 @@ Remaining section order:
 
 Keep the complete scope of the original master curriculum; the list above is the working lesson breakdown, not a replacement specification.
 
+## Agreed phase grouping (learning and note-taking only)
+
+The authoritative curriculum defines 21 sections; these five phases group them without altering order or scope. Use Milestone → Phase → Section → Concept consistently.
+
+| Phase | Topic | Sections |
+| --- | --- | --- |
+| 1 | Architecture Fundamentals | 0.1–0.6 |
+| 2 | Service Boundaries and Data Ownership | 0.7–0.10 |
+| 3 | Service Communication | 0.11–0.13 |
+| 4 | Designing Our Actual Platform | 0.14–0.18 |
+| 5 | Understanding Verification and Assignment | 0.19–0.21 |
+
+## Section 0.1 — Working concept plan
+
+The 15-concept plan presented on 2026-12-18 is a working breakdown for depth-first teaching, not a replacement for the master curriculum. Later sections revisit relevant topics in greater technical depth.
+
+| Concept | Topic | Status |
+| --- | --- | --- |
+| 1 | Why do we need software architecture? | Verified |
+| 2 | Scalability | Verified |
+| 3 | Vertical scaling | Verified |
+| 4 | Horizontal scaling | Taught; reinforcement pending |
+| 5 | Elasticity | Pending |
+| 6 | Performance — Latency and throughput | Pending |
+| 7 | Availability | Pending |
+| 8 | Reliability | Pending |
+| 9 | Fault tolerance | Pending |
+| 10 | Data consistency | Pending |
+| 11 | Security | Pending |
+| 12 | Maintainability | Pending |
+| 13 | Operational complexity | Pending |
+| 14 | Infrastructure cost and cost efficiency | Pending |
+| 15 | Architectural tradeoffs | Pending |
+
+**Progress:** 3/15 verified (20%); 0/6 Phase 1 sections complete; 0/21 Milestone 0 sections complete. Additional required curriculum topics must not be skipped.
+
 ## Relevant Files / Components
 
 - `docs/MASTER_CURRICULUM.md` — unchanged authoritative curriculum;
@@ -84,13 +127,13 @@ No implementation files or infrastructure are active yet.
 - Inspected current repository files and branch content.
 - Verified that repository root contains only `docs/`.
 - Verified `DECISIONS.md` contains no project-specific architecture decisions.
-- No new curriculum understanding checks have been completed or graded since the restart.
+- New-run understanding checks: Concepts 1–3 verified; Concept 4 assessed, targeted reinforcement pending (see `LEARNING_STATE.md`).
 - No implementation tests exist to run at this stage.
 - 2026-12-12: verified repository still contains only `docs/`; documentation-only update, no progress change.
 
 ## Current Milestone Completion Gate
 
-- [ ] Problem and motivation introduced in the new run.
+- [x] Problem and motivation introduced in the new run.
 - [ ] Monolith / modular-monolith / microservice mental models explained.
 - [ ] Initial tradeoffs discussed.
 - [ ] High-level architecture responsibilities and boundaries fully defined.
@@ -103,13 +146,13 @@ No implementation files or infrastructure are active yet.
 
 ## Current Checkpoint
 
-**Restart baseline.** Milestone 0 has not started in the new run. No earlier lesson or checkpoint is pre-approved. No application implementation has been performed.
+**Phase 1 → Section 0.1 → Concept 4 — Horizontal scaling (reinforcement pending).** Three of 15 working concepts verified. No application implementation performed. No pre-reset learning credited.
 
 ## Next Engineering Step
 
 **No code or infrastructure action yet.**
 
-**Exact next teaching step:** **Milestone 0, Section 0.1 — Engineering problem / architecture pressures**, from the beginning. Start with the collaborative learning platform's real product and engineering problem, explain why architecture choices matter, define every new term before using it, use a simple mental model, and end the single concept with a short understanding check. Wait for the learner to answer and explicitly say `next` before starting the next concept.
+**Exact next teaching step:** **Milestone 0 → Phase 1 → Section 0.1 → Concept 4 — Horizontal scaling**, targeted reinforcement on active students vs requests, capacity shortfall vs failure count, and why shared bottlenecks or other limits prevent proportional scaling. The exact questions are in `LEARNING_STATE.md`. After successful answers and explicit `next`, teach **Concept 5 — Elasticity**. Learner intends to resume 2026-12-20.
 
 Do not begin implementation before the required Milestone 0 assignment and completion gate.
 

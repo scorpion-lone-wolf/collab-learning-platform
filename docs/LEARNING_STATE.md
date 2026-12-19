@@ -16,7 +16,7 @@
 
 **Milestone 0 — Architecture Orientation and System HLD**
 
-**Learning status:** NOT STARTED — restart baseline.
+**Learning status:** IN PROGRESS — Phase 1, Section 0.1; three concepts verified, Concept 4 reinforcement pending.
 
 ## Reset Record
 
@@ -28,27 +28,38 @@ This is a reset of curriculum tracking, not an assertion that the learner has no
 
 _Entry format:_ `- <concept> — <evidence type> — <YYYY-MM-DD> — Milestone N, Section N.x` (see curriculum: *Evidence format for understanding entries*).
 
-No curriculum concepts have been re-verified since the restart.
+- Functional vs non-functional requirements; purpose of architecture; architecture pressures and avoiding premature complexity — answers and food-delivery transfer (4/4) — 2026-12-14 — Milestone 0, Section 0.1, Concept 1.
+- Scalability vs performance; load/capacity; shared bottlenecks — answers (3.5/4 initially, 2026-12-15) and successful reinforcement distinguishing insufficient capacity from poor scalability — 2026-12-19 (checkpoint review) — Milestone 0, Section 0.1, Concept 2.
+- Vertical scaling, resource utilization, non-proportional performance, single point of failure, investigating the bottleneck before scaling — answers (4.5/5; Q4 refinement explained) — 2026-12-19 — Milestone 0, Section 0.1, Concept 3.
+- Horizontal scaling vs microservices: replicas of the same whole application do not create microservices — answer Q1 — 2026-12-19 — Milestone 0, Section 0.1, Concept 4.
+- Load balancer routing rules and health checks; private RAM session state is unavailable to other instances; shared session storage addresses this — answers Q2–Q3 — 2026-12-19 — Milestone 0, Section 0.1, Concept 4.
+- Capacity after one server failure: four servers at 500 active students each provide 2,000 capacity; three provide 1,500, leaving a 300-student capacity shortfall at 1,800 demand — numerical reasoning Q4 (failure-outcome interpretation pending) — 2026-12-19 — Milestone 0, Section 0.1, Concept 4.
+- Availability-driven horizontal scaling even at low workload; remaining servers must have sufficient capacity and multiple servers alone do not guarantee availability — banking transfer answer Q6 — 2026-12-19 — Milestone 0, Section 0.1, Concept 4.
 
 ## Partially Understands
 
-Not assessed in the restarted run.
+- Concept 4 — Horizontal scaling: proportional scaling limits and overload outcomes — Q4–Q5, 5/6 overall; correct capacity arithmetic and identification of a database bottleneck, incomplete explanation of request failures and other limits — 2026-12-19 — Milestone 0, Section 0.1.
 
 ## Needs Reinforcement
 
-To be established from the learner's new responses. Do not infer weaknesses solely from the previous run.
+- Distinguish active students from requests; a capacity shortfall does not imply an exact count of failed requests. Requests can wait, slow down, be rejected or fail.
+- Explain why adding application instances may not scale the whole system proportionally: shared bottlenecks, uneven load, work that cannot be divided, network limits or coordination overhead.
 
 ## Misconceptions / Weak Areas
 
-None recorded in the restarted run.
+- Interpreted a capacity shortfall of 300 active students as exactly 300 failed requests; correction explained, confirmation pending — answer Q4 — 2026-12-19 — Milestone 0, Section 0.1, Concept 4.
+- Described horizontal scaling as a last choice for startups; corrected to a requirements-driven decision — answer Q4 — 2026-12-19 — Milestone 0, Section 0.1, Concept 3. Concept 4 Q6 subsequently demonstrates availability-driven reasoning.
 
 ## Resolved Misconceptions
 
-None recorded in the restarted run.
+- Poor performance at higher load with unchanged resources does not prove poor scalability; learner explained that increasing servers from one to four restored acceptable response time under four times the workload — reinforcement answer — 2026-12-19 (checkpoint review) — Milestone 0, Section 0.1, Concept 2.
 
 ## Completed Understanding Checks
 
-None in the restarted run.
+- Concept 1 — 4/4, passed (2026-12-14).
+- Concept 2 — 3.5/4 initially (2026-12-15); follow-up reinforcement passed before Concept 3.
+- Concept 3 — 4.5/5, passed with correction (2026-12-19).
+- Concept 4 — 5/6 (2026-12-19); Q1, Q2, Q3, Q6 correct; Q4 and Q5 partial. Lesson delivered, final verification pending targeted reinforcement.
 
 ## Assignment History
 
@@ -64,13 +75,11 @@ No active milestone assignment yet.
 
 ## Current Checkpoint
 
-Sections **0.1 onward are pending** in the restarted run.
+**Milestone 0 → Phase 1 — Architecture Fundamentals → Section 0.1 — Engineering problems and architecture pressures → Concept 4 — Horizontal scaling (reinforcement pending).**
 
-**Exact starting position:** **Milestone 0, Section 0.1 — Engineering problem / architecture pressures**.
+Three of 15 working concepts verified (20%). Concept 4 taught and assessed but not fully verified. No section or milestone completed. No implementation work performed.
 
-No implementation work has been performed.
-
-Do not presume any tool, framework, design term, or authentication concept has already been taught in the restarted run.
+The agreed five-phase grouping and 15-concept working plan are recorded in `MILESTONE_STATUS.md` for consistent navigation, not as a replacement for the authoritative curriculum. Do not presume unverified concepts or technologies are understood.
 
 ## Teaching Approach Requirement
 
@@ -112,15 +121,21 @@ raw problem -> actors/actions -> business question -> rules/data -> consistency 
 
 ## Next Teaching Step
 
-**Section 0.1 — Engineering problem / architecture pressures**, at the beginning of Milestone 0.
+**Milestone 0 → Phase 1 → Section 0.1 → Concept 4 — Horizontal scaling (targeted reinforcement).**
 
-Begin with the real engineering problem of the collaborative learning platform. Introduce its user-facing needs and the pressures those needs create for architecture, without assuming existing knowledge. Teach one concept in depth and explain unfamiliar terms before relying on them. End with a few understanding questions and wait for the learner's answers and explicit `next` before introducing the next concept.
+Learner intends to resume 2026-12-20. Ask two questions before teaching anything new:
+1. Four servers support 500 active students each. At 1,800 active students one fails. What is the remaining capacity and shortfall, and why does that not prove exactly 300 requests fail?
+2. Four servers each process 1,000 requests/min and a shared database handles 2,000 queries/min (one query per request). What is the overall maximum request rate, why does a fifth application server not increase it, and what is one other reason scaling may not be proportional?
 
-No code/infrastructure implementation yet. The master curriculum, repository, and project architecture decision history remain authoritative.
+Once both corrections are demonstrated and the learner explicitly says `next`, teach **Concept 5 — Elasticity** with the six-part structure, understanding questions and transfer example. Do not move to Section 0.2 yet. No code or infrastructure work.
+
+The master curriculum, repository, and project architecture decision history remain authoritative.
 
 ## Session Log
 
 - **2026-12-12** — Curriculum documentation updated (clarified concept vs milestone replies, canonical copy of teaching preferences, evidence format, context loading map, §79.1 gap-fill microservice topics, §79.2 core path / pacing / cloud cost guardrails). **No learning progress changed.** Starting position remains Milestone 0, Section 0.1.
+
+- **2026-12-19** — Checkpoint for restarted run: Concepts 1–3 verified; Concept 4 taught and assessed (5/6), targeted reinforcement pending on overload outcomes and non-proportional scaling. Learner chose to resume tomorrow. Recorded five-phase and 15-concept working plan in milestone status. No implementation or architecture decisions.
 
 ## Session Update Rule
 
