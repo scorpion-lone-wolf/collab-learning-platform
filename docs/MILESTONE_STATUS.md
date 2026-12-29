@@ -17,7 +17,7 @@
 
 **Milestone 0 — Architecture Orientation and System HLD**
 
-**Status:** IN PROGRESS — Phase 1, Section 0.1, Concept 4 (reinforcement pending); no sections or milestones completed.
+**Status:** IN PROGRESS — Phase 1, Section 0.1, Concept 7 — Availability next; no sections or milestones completed.
 
 ## Completed Milestones
 
@@ -31,14 +31,16 @@ No application or service implementation has started. The verified repository ro
 
 The learner requested a full restart on **2026-12-03**. Pre-reset learning remains uncredited; previous versions remain in Git history.
 
-New-run progress as of **2026-12-19**:
+New-run progress as of **2026-12-29**:
 - Concept 1 — Why do we need software architecture? Verified (4/4).
 - Concept 2 — Scalability. Verified after reinforcement (initial 3.5/4).
 - Concept 3 — Vertical scaling. Verified (4.5/5; requirements-driven scaling correction explained).
-- Concept 4 — Horizontal scaling. Taught and assessed (5/6); reinforcement pending on capacity shortfall vs actual failures and non-proportional scaling. Demonstrated subtopics are recorded in `LEARNING_STATE.md`.
+- Concept 4 — Horizontal scaling. Verified (5/6 initially; final reinforcement 2/2 on capacity shortfall vs request failures and uneven workload distribution).
+- Concept 5 — Elasticity. Verified (5.5/6 plus successful reinforcement on post-sale over-provisioning and metric-driven scale-in).
+- Concept 6 — Performance — Latency and throughput. Verified (6/6; no further reinforcement required).
 - No application code, infrastructure, architecture artifacts, durable architecture decisions or milestone assignment.
 
-The authoritative curriculum and its teaching scope are unchanged.
+The authoritative curriculum's original learning scope, order, technology choices and project objectives are unchanged. An additive practical engineering verification requirement was introduced on 2026-12-29 at the learner's request.
 
 ## Still Pending
 
@@ -97,9 +99,9 @@ The 15-concept plan presented on 2026-12-18 is a working breakdown for depth-fir
 | 1 | Why do we need software architecture? | Verified |
 | 2 | Scalability | Verified |
 | 3 | Vertical scaling | Verified |
-| 4 | Horizontal scaling | Taught; reinforcement pending |
-| 5 | Elasticity | Pending |
-| 6 | Performance — Latency and throughput | Pending |
+| 4 | Horizontal scaling | Verified |
+| 5 | Elasticity | Verified |
+| 6 | Performance — Latency and throughput | Verified |
 | 7 | Availability | Pending |
 | 8 | Reliability | Pending |
 | 9 | Fault tolerance | Pending |
@@ -110,14 +112,15 @@ The 15-concept plan presented on 2026-12-18 is a working breakdown for depth-fir
 | 14 | Infrastructure cost and cost efficiency | Pending |
 | 15 | Architectural tradeoffs | Pending |
 
-**Progress:** 3/15 verified (20%); 0/6 Phase 1 sections complete; 0/21 Milestone 0 sections complete. Additional required curriculum topics must not be skipped.
+**Progress:** 6/15 verified (40%); 0/6 Phase 1 sections complete; 0/21 Milestone 0 sections complete. Additional required curriculum topics must not be skipped.
 
 ## Relevant Files / Components
 
-- `docs/MASTER_CURRICULUM.md` — unchanged authoritative curriculum;
+- `docs/MASTER_CURRICULUM.md` — authoritative curriculum; learning scope and order unchanged;
   - **2026-12-12 update:** curriculum improved additively (no content removed): Response Levels clarification, canonical Learner-Specific Teaching Preferences, evidence format, Context Loading Map, §79.1 gap-fill microservice topics, §79.2 core path / pacing / cloud cost guardrails, extra common mistakes. Three sentences were reworded (tool-neutral wording; "taught in this conversation" now also counts `LEARNING_STATE.md`).
-- `docs/MILESTONE_STATUS.md` — reset engineering tracking;
-- `docs/LEARNING_STATE.md` — reset learner tracking;
+  - **2026-12-29 update:** added Continuous practical engineering verification under the production-grade definition of done; requires actual implementation-stage tests, measurable targets, reproducible evidence, before/after comparisons, honest blocked/deferred status, and integrated final verification within existing milestones and cost guardrails.
+- `docs/MILESTONE_STATUS.md` — engineering and learning-position tracking;
+- `docs/LEARNING_STATE.md` — demonstrated learner understanding and next teaching step;
 - `docs/DECISIONS.md` — unchanged, currently no project-specific ADRs.
 
 No implementation files or infrastructure are active yet.
@@ -127,9 +130,15 @@ No implementation files or infrastructure are active yet.
 - Inspected current repository files and branch content.
 - Verified that repository root contains only `docs/`.
 - Verified `DECISIONS.md` contains no project-specific architecture decisions.
-- New-run understanding checks: Concepts 1–3 verified; Concept 4 assessed, targeted reinforcement pending (see `LEARNING_STATE.md`).
+- New-run understanding checks: Concepts 1–6 verified (see `LEARNING_STATE.md` for evidence and reinforcement history).
 - No implementation tests exist to run at this stage.
 - 2026-12-12: verified repository still contains only `docs/`; documentation-only update, no progress change.
+
+## Practical engineering verification (future implementation)
+
+Follow the master curriculum's **Continuous practical engineering verification** requirement as each relevant implementation milestone is reached. Record actual test commands/results, environment, workload, acceptance criteria, measured latency/throughput/errors/resource usage, scaling and failure behavior, bottlenecks, before/after comparisons, and blocked/deferred checks with an exact follow-up. Cover all applicable functional and non-functional attributes, not only happy-path features. Keep existing dedicated verification milestones in order and perform deeper integrated checks there; honor local-first and cloud cost guardrails.
+
+**Status:** NOT STARTED / not applicable yet — no runnable application, infrastructure or test suite exists. Concept understanding is not implementation evidence. No runtime performance, scalability, availability, security or other quality claims have been verified.
 
 ## Current Milestone Completion Gate
 
@@ -146,15 +155,15 @@ No implementation files or infrastructure are active yet.
 
 ## Current Checkpoint
 
-**Phase 1 → Section 0.1 → Concept 4 — Horizontal scaling (reinforcement pending).** Three of 15 working concepts verified. No application implementation performed. No pre-reset learning credited.
+**Phase 1 → Section 0.1 → Concept 7 — Availability (not started).** Six of 15 working concepts verified (40%). No application implementation or runtime tests performed. No pre-reset learning credited.
 
 ## Next Engineering Step
 
 **No code or infrastructure action yet.**
 
-**Exact next teaching step:** **Milestone 0 → Phase 1 → Section 0.1 → Concept 4 — Horizontal scaling**, targeted reinforcement on active students vs requests, capacity shortfall vs failure count, and why shared bottlenecks or other limits prevent proportional scaling. The exact questions are in `LEARNING_STATE.md`. After successful answers and explicit `next`, teach **Concept 5 — Elasticity**. Learner intends to resume 2026-12-20.
+**Exact next teaching step:** **Milestone 0 → Phase 1 → Section 0.1 → Concept 7 — Availability.** On explicit `next`, teach only this concept in depth and verify understanding before proceeding to Concept 8 — Reliability. See `LEARNING_STATE.md` for exact teaching scope.
 
-Do not begin implementation before the required Milestone 0 assignment and completion gate.
+Do not begin implementation before the required Milestone 0 assignment and completion gate. During applicable implementation milestones, execute and record practical engineering verification under the new curriculum requirement.
 
 ## Session Update Rule
 

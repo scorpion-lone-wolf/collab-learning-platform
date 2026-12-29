@@ -273,6 +273,39 @@ Where relevant, a milestone is complete only when it includes:
 - [ ] learner checkpoint completed;
 - [ ] learner completed the milestone assignment and received a strict, honest grading verdict (Correct / Partially correct / Incorrect) — no milestone is marked done on an ungraded or falsely-passed assignment.
 
+
+## Continuous practical engineering verification (learner requirement, 2026-12-29)
+
+This is an additive verification requirement for the existing learning objectives and implementation milestones. It does not change the project goal, technology stack, milestone order, required scope, teaching sequence, assignment gates, or cloud cost guardrails. Do not begin coding before Milestone 0 is complete. Learning a concept or drawing a design is not proof that the implemented system satisfies it.
+
+**Mandatory during implementation:** in each applicable milestone, teach, implement, and actually run proportionate tests of the functional behavior and relevant non-functional requirements as soon as the necessary components exist. Add repeatable automated regression tests where practical. Do not postpone all verification to Milestones 44–48. The dedicated testing, observability, Kubernetes, deployment, capacity-planning and cost milestones still provide the deeper system-wide evaluation and remain in their original order. Do not introduce unlearned tools prematurely; teach prerequisites from zero when they become necessary. Use the simplest suitable local test first, and revisit deferred checks at their existing relevant milestone.
+
+**Verification workflow:**
+
+1. Define the business requirement and a measurable acceptance criterion before testing (e.g., latency percentile target at a specified successful request rate, permitted error rate, or recovery target). Agree real project targets from requirements; lesson numbers are illustrative, not adopted targets.
+2. State the hypothesis, workload, test environment and assumptions; capture a baseline. Use representative request mixes, data volumes, resource limits and concurrency. Distinguish active users, incoming requests, successful completions and failures.
+3. Execute the relevant happy-path, edge-case, negative, concurrency, integration, performance and failure checks against the actual implementation. Observe logs, metrics and traces where available; inspect persistent state and cross-service effects where relevant. Make a small change, rerun comparable tests, and reason about the evidence.
+4. Record reproducible evidence (commit/version, test command or script, environment/configuration, workload and duration, expected vs measured results, pass/fail, errors, limitations and next action). Keep test code/results in appropriate repository locations as implementation proceeds and summarize status/evidence references in `MILESTONE_STATUS.md`; record demonstrated learner understanding in `LEARNING_STATE.md`.
+5. If a required applicable test fails, investigate the cause, fix or explicitly document an accepted limitation and retest. If a tool, environment, resource or prerequisite prevents execution, record the check as NOT RUN/BLOCKED with the reason and exact milestone or follow-up action, not as passed. No milestone may be marked complete with an unresolved mandatory verification failure; a genuinely later-stage check must be explicitly tracked as deferred to its existing milestone. Do not fabricate results, claim production readiness from a local test, or extrapolate capacity beyond the measured range.
+
+**Practical quality-attribute coverage (as applicable; deepen in the existing relevant milestones):**
+
+| Attribute | Evidence to obtain |
+| --- | --- |
+| Functional correctness | Unit, integration, API, contract and end-to-end checks of normal, boundary and negative cases; verify durable business state, not only HTTP success. |
+| Performance and saturation | Controlled baseline, expected-load, stress, spike and sustained/soak tests as justified; record P50/P95/P99 latency, successful throughput, incoming rate, error/timeout rate, backlog, CPU/RAM, storage/network and dependency utilization; identify the actual bottleneck and compare before/after optimization. |
+| Vertical and horizontal scalability | Compare equivalent workload runs across CPU/RAM configurations and one vs multiple replicas; measure achievable throughput at latency/error targets, scaling efficiency, load distribution, local/shared state and database/broker/cache bottlenecks. Do not assume linear scaling. |
+| Elasticity | Exercise rising/falling demand and, once supported, reactive/scheduled scaling, thresholds/limits, readiness delay, stabilization, resource allocation and safe connection/request draining on scale-in; measure capacity shortfalls, errors and unnecessary resource use. |
+| Availability, reliability and fault tolerance | Test instance termination and applicable dependency outage, latency injection, overload, duplicate/reordered delivery, retry behavior, recovery and graceful degradation. Verify remaining capacity, observed disruption, correct outcomes and recovery time; do not infer long-term uptime guarantees from short experiments. |
+| Data consistency and durability | Check concurrent operations, invariants, unique constraints, transactional boundaries, duplicate-safe handling, partial failure, replay/reconciliation and restore when those mechanisms exist. |
+| Security and abuse protection | Test allowed/denied access, ownership and privilege boundaries, input validation, rate/usage limits and relevant service/event trust boundaries with safe test data. |
+| Maintainability and operational complexity | Validate relevant module/service boundaries, contracts, builds, automated regression checks and deployment/rollback procedures; use logs/metrics/traces to reproduce and diagnose faults and exercise applicable runbooks. |
+| Cost and tradeoffs | Compare resource consumption and performance for alternatives, estimate cost per meaningful workload unit where feasible, and record cost/performance/availability/complexity tradeoffs. Clearly distinguish estimates from measured bills. |
+
+Use isolated local or approved non-production environments and synthetic/test data; bound workload, duration and resource consumption. Avoid disruption of production or third-party services. Follow §79.2 cost guardrails: no paid cloud resources before the applicable AWS milestones, confirm budget safeguards and explicit approval before paid experiments, and clean up resources. Local experiments establish local evidence only; repeat relevant checks in a representative deployment when the curriculum reaches it.
+
+At the existing Milestone Completion Gate, explicitly review the applicable evidence above along with the original definition of done. At the final project review, reconcile deferred checks and re-run representative critical end-to-end, performance/scaling, resilience, security and recovery scenarios on the integrated system to demonstrate the original production-grade learning goals.
+
 ---
 
 # Persistent Learning and Project Continuity Protocol

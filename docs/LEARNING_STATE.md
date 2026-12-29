@@ -16,7 +16,7 @@
 
 **Milestone 0 — Architecture Orientation and System HLD**
 
-**Learning status:** IN PROGRESS — Phase 1, Section 0.1; three concepts verified, Concept 4 reinforcement pending.
+**Learning status:** IN PROGRESS — Phase 1, Section 0.1; Concepts 1–6 verified; Concept 7 — Availability next.
 
 ## Reset Record
 
@@ -33,33 +33,49 @@ _Entry format:_ `- <concept> — <evidence type> — <YYYY-MM-DD> — Milestone 
 - Vertical scaling, resource utilization, non-proportional performance, single point of failure, investigating the bottleneck before scaling — answers (4.5/5; Q4 refinement explained) — 2026-12-19 — Milestone 0, Section 0.1, Concept 3.
 - Horizontal scaling vs microservices: replicas of the same whole application do not create microservices — answer Q1 — 2026-12-19 — Milestone 0, Section 0.1, Concept 4.
 - Load balancer routing rules and health checks; private RAM session state is unavailable to other instances; shared session storage addresses this — answers Q2–Q3 — 2026-12-19 — Milestone 0, Section 0.1, Concept 4.
-- Capacity after one server failure: four servers at 500 active students each provide 2,000 capacity; three provide 1,500, leaving a 300-student capacity shortfall at 1,800 demand — numerical reasoning Q4 (failure-outcome interpretation pending) — 2026-12-19 — Milestone 0, Section 0.1, Concept 4.
+- Capacity after one server failure: four servers at 500 active students each provide 2,000 capacity; three provide 1,500, leaving a 300-student capacity shortfall at 1,800 demand — numerical reasoning Q4 (failure-outcome interpretation subsequently verified in final reinforcement) — 2026-12-19 — Milestone 0, Section 0.1, Concept 4.
 - Availability-driven horizontal scaling even at low workload; remaining servers must have sufficient capacity and multiple servers alone do not guarantee availability — banking transfer answer Q6 — 2026-12-19 — Milestone 0, Section 0.1, Concept 4.
+
+- Horizontal scaling overload outcomes: active-student capacity shortfall does not imply an exact failed-request count; requests can all succeed more slowly before timeout — final reinforcement answer Q1 (2/2 overall) — 2026-12-22 (checkpoint confirmed by continuation) — Milestone 0, Section 0.1, Concept 4.
+- Horizontal scaling limits: a sufficient database and total application capacity do not prevent an overloaded individual replica; uneven routing can cause delays, drops or crashes; improve workload distribution — final reinforcement answer Q2 — 2026-12-22 (checkpoint confirmed by continuation) — Milestone 0, Section 0.1, Concept 4.
+- Elasticity vs scalability; over/under-provisioning; autoscaling delay and scheduled scaling; thrashing, separate thresholds and cooldown; safe scale-in via stopping new work and completing ongoing requests — answers Q1–Q5 (5.5/6 overall) — 2026-12-28 — Milestone 0, Section 0.1, Concept 5.
+- Elasticity after a predictable sale: unnecessary running instances increase cost; safely reduce capacity using measured CPU/RAM and request demand, rather than retaining peak allocation — reinforcement answer, passed after partial Q6; refinements on residual workload and spare capacity explained — 2026-12-29 (checkpoint review) — Milestone 0, Section 0.1, Concept 5.
+- Latency vs throughput and requirement-driven choice; concurrency throughput calculation (2 vs 20 RPS with unchanged 500 ms latency); P95/P99 meaning and averages hiding slow requests; sustained excess demand vs failed-request count; measured scalability at target P95 and successful throughput; concurrent critical path and optimizing the slow required operation — six answers (6/6), including food-delivery transfer — 2026-12-29 — Milestone 0, Section 0.1, Concept 6.
 
 ## Partially Understands
 
-- Concept 4 — Horizontal scaling: proportional scaling limits and overload outcomes — Q4–Q5, 5/6 overall; correct capacity arithmetic and identification of a database bottleneck, incomplete explanation of request failures and other limits — 2026-12-19 — Milestone 0, Section 0.1.
+No outstanding concept-level partial understanding requiring reinforcement at this checkpoint. Concepts 4 and 5 initially had partial answers and subsequently passed reinforcement; their history is preserved below.
 
 ## Needs Reinforcement
 
-- Distinguish active students from requests; a capacity shortfall does not imply an exact count of failed requests. Requests can wait, slow down, be rejected or fail.
-- Explain why adding application instances may not scale the whole system proportionally: shared bottlenecks, uneven load, work that cannot be divided, network limits or coordination overhead.
+No mandatory reinforcement pending. During later practical work revisit: elasticity can be manual or automatic; verify the whole system's capacity before pre-scaling; reduce capacity according to measured residual demand and safe draining; the average includes slow observations but can hide their distribution. These refinements were explained, not separately re-tested; do not claim independent verification beyond the answers recorded.
 
 ## Misconceptions / Weak Areas
 
-- Interpreted a capacity shortfall of 300 active students as exactly 300 failed requests; correction explained, confirmation pending — answer Q4 — 2026-12-19 — Milestone 0, Section 0.1, Concept 4.
-- Described horizontal scaling as a last choice for startups; corrected to a requirements-driven decision — answer Q4 — 2026-12-19 — Milestone 0, Section 0.1, Concept 3. Concept 4 Q6 subsequently demonstrates availability-driven reasoning.
+- Previously interpreted a 300-active-student capacity shortfall as exactly 300 failed requests — answer Q4 — 2026-12-19 — Milestone 0, Section 0.1, Concept 4; resolved by final reinforcement.
+- Previously described horizontal scaling as a last choice for startups — answer Q4 — 2026-12-19 — Milestone 0, Section 0.1, Concept 3; Concept 4 Q6 demonstrated availability-driven selection.
+- Initially offered only database-related causes of non-proportional horizontal scaling — reinforcement answer Q2.C — subsequent Concept 4 reinforcement; resolved by explaining uneven load distribution.
+- Initially focused on adding resources during festival-sale scaling, omitted post-sale release and pre-event capacity verification — answer Q6 — 2026-12-28 — Milestone 0, Section 0.1, Concept 5; post-sale scale-in and cost reasoning verified by reinforcement, pre-event capacity verification explained and retained for practical work.
+- Initially described elasticity as necessarily automatic; manual elasticity vs autoscaling clarified — answer Q1 — 2026-12-28 — Milestone 0, Section 0.1, Concept 5.
+- Said averages do not take the slowest requests into account; clarified that averages include them but can obscure distribution — answer Q3 — 2026-12-29 — Milestone 0, Section 0.1, Concept 6. Core percentile interpretation and reason averages mislead demonstrated.
 
 ## Resolved Misconceptions
 
 - Poor performance at higher load with unchanged resources does not prove poor scalability; learner explained that increasing servers from one to four restored acceptable response time under four times the workload — reinforcement answer — 2026-12-19 (checkpoint review) — Milestone 0, Section 0.1, Concept 2.
+
+- Capacity shortfall does not imply exact request failures; user explained all requests may succeed with higher latency within their timeouts — final reinforcement answer Q1 — 2026-12-22 (checkpoint confirmed by continuation) — Milestone 0, Section 0.1, Concept 4.
+- Non-proportional scaling can result from uneven load despite sufficient total capacity; learner explained overloaded replica and improved routing — final reinforcement answer Q2 — 2026-12-22 (checkpoint confirmed by continuation) — Milestone 0, Section 0.1, Concept 4.
+- Horizontal scaling is a requirements-driven option even with enough single-instance capacity — banking transfer answer Q6 — 2026-12-19 — Milestone 0, Section 0.1, Concept 4.
+- Elasticity must also release unnecessary resources after demand falls; learner identified over-provisioning cost and metric-driven scale-in — reinforcement answer — 2026-12-29 (checkpoint review) — Milestone 0, Section 0.1, Concept 5.
 
 ## Completed Understanding Checks
 
 - Concept 1 — 4/4, passed (2026-12-14).
 - Concept 2 — 3.5/4 initially (2026-12-15); follow-up reinforcement passed before Concept 3.
 - Concept 3 — 4.5/5, passed with correction (2026-12-19).
-- Concept 4 — 5/6 (2026-12-19); Q1, Q2, Q3, Q6 correct; Q4 and Q5 partial. Lesson delivered, final verification pending targeted reinforcement.
+- Concept 4 — 5/6 (2026-12-19); Q1, Q2, Q3, Q6 correct; Q4 and Q5 partial. Initial reinforcement left Q1.C and Q2.C unresolved; final reinforcement 2/2 passed before Concept 5 (confirmed 2026-12-22).
+- Concept 5 — 5.5/6 (2026-12-28); Q6 partial. Post-sale over-provisioning/cost and metric-driven scale-in reinforcement passed before Concept 6 (confirmed at 2026-12-29 checkpoint).
+- Concept 6 — 6/6 (2026-12-29); passed, no further reinforcement required; minor average-latency wording correction explained.
 
 ## Assignment History
 
@@ -75,9 +91,9 @@ No active milestone assignment yet.
 
 ## Current Checkpoint
 
-**Milestone 0 → Phase 1 — Architecture Fundamentals → Section 0.1 — Engineering problems and architecture pressures → Concept 4 — Horizontal scaling (reinforcement pending).**
+**Milestone 0 → Phase 1 — Architecture Fundamentals → Section 0.1 — Engineering problems and architecture pressures → Concept 7 — Availability (not started).**
 
-Three of 15 working concepts verified (20%). Concept 4 taught and assessed but not fully verified. No section or milestone completed. No implementation work performed.
+Six of 15 working concepts verified (40%). No section or milestone completed. No implementation, performance tests, scaling experiments or architecture decisions performed. The new continuous practical verification requirement is a future implementation obligation, not completed work.
 
 The agreed five-phase grouping and 15-concept working plan are recorded in `MILESTONE_STATUS.md` for consistent navigation, not as a replacement for the authoritative curriculum. Do not presume unverified concepts or technologies are understood.
 
@@ -121,13 +137,11 @@ raw problem -> actors/actions -> business question -> rules/data -> consistency 
 
 ## Next Teaching Step
 
-**Milestone 0 → Phase 1 → Section 0.1 → Concept 4 — Horizontal scaling (targeted reinforcement).**
+**Milestone 0 → Phase 1 → Section 0.1 → Concept 7 — Availability.**
 
-Learner intends to resume 2026-12-20. Ask two questions before teaching anything new:
-1. Four servers support 500 active students each. At 1,800 active students one fails. What is the remaining capacity and shortfall, and why does that not prove exactly 300 requests fail?
-2. Four servers each process 1,000 requests/min and a shared database handles 2,000 queries/min (one query per request). What is the overall maximum request rate, why does a fifth application server not increase it, and what is one other reason scaling may not be proportional?
+Concepts 1–6 are verified; no reinforcement is currently required. On explicit `next`, teach Availability only: meaning, uptime/downtime, availability percentages (including 99.9% and 99.99%), high availability, redundancy, failover, planned/unplanned downtime, availability vs infrastructure cost and illustrative measurement boundaries. Follow the six-part concept structure, explain new terms before using them, ask understanding questions including a transfer example, and wait for answers and explicit `next` before Concept 8 — Reliability.
 
-Once both corrections are demonstrated and the learner explicitly says `next`, teach **Concept 5 — Elasticity** with the six-part structure, understanding questions and transfer example. Do not move to Section 0.2 yet. No code or infrastructure work.
+Retain the 15-concept Section 0.1 working plan. No code or infrastructure work before Milestone 0 completion. During future implementation, follow the master curriculum's **Continuous practical engineering verification** requirement: connect taught quality attributes to actual code, executed tests and reproducible evidence as soon as applicable; do not claim unrun tests passed.
 
 The master curriculum, repository, and project architecture decision history remain authoritative.
 
@@ -136,6 +150,8 @@ The master curriculum, repository, and project architecture decision history rem
 - **2026-12-12** — Curriculum documentation updated (clarified concept vs milestone replies, canonical copy of teaching preferences, evidence format, context loading map, §79.1 gap-fill microservice topics, §79.2 core path / pacing / cloud cost guardrails). **No learning progress changed.** Starting position remains Milestone 0, Section 0.1.
 
 - **2026-12-19** — Checkpoint for restarted run: Concepts 1–3 verified; Concept 4 taught and assessed (5/6), targeted reinforcement pending on overload outcomes and non-proportional scaling. Learner chose to resume tomorrow. Recorded five-phase and 15-concept working plan in milestone status. No implementation or architecture decisions.
+
+- **2026-12-29** — Saved Concepts 4–6: horizontal scaling final reinforcement 2/2; elasticity 5.5/6 plus successful reinforcement; performance 6/6. Section 0.1 now 6/15 verified. Learner explicitly requested actual implementation-stage evaluation of scaling, performance and other engineering qualities. Added continuous practical engineering verification to the master curriculum without changing learning objectives, order, technology stack or project scope. No implementation/testing has started. Next: Concept 7 — Availability.
 
 ## Session Update Rule
 
