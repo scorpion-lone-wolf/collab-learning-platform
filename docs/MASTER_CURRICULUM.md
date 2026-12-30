@@ -621,7 +621,8 @@ This file is long (thousands of lines). Reading all of it every session wastes c
 4. Teaching Contract (including Response Levels and Learner-Specific Depth-First Teaching Preferences, Milestone Assignments, grading format, code explanation standard, definition of done);
 5. Persistent Learning and Project Continuity Protocol (this whole protocol block up to Core Continuity Principle);
 6. the current milestone's entry in **Authoritative Step-by-Step Milestone Sequence**;
-7. `MILESTONE_STATUS.md`, `LEARNING_STATE.md`, and relevant `DECISIONS.md` entries.
+7. `MILESTONE_STATUS.md`, `LEARNING_STATE.md`, and relevant `DECISIONS.md` entries;
+8. `WEEKLY_ROADMAP_2027.md` — the learner-requested January–October 2027 pacing plan; compare calendar targets to the actual checkpoint, never skip unverified work.
 
 **Read when the current milestone touches the topic:**
 
@@ -4443,6 +4444,10 @@ This checkpoint **does not remove** any later milestone. After it, the learner c
 - A session should normally cover **one to three concept replies**, not a whole milestone.
 - After every 3–4 milestones, run a **Periodic Consolidation** session (see that section) that includes at least one §79.1 transfer question.
 - If the learner is inactive for a long time, start the next session with a 5-minute recall check of the last recorded concepts before teaching anything new.
+
+## 2027 weekly pacing plan (addition, 2026-12-30)
+
+See `docs/WEEKLY_ROADMAP_2027.md` for the learner-requested 1 January–31 October 2027 weekly targets. It includes the full mandatory sequence and intermediate extensions, practical verification, assignments and consolidation; explicitly optional §81 extensions remain optional. Dates are planning targets, not progress evidence or permission to skip. At each new session read the roadmap and report planned week versus actual checkpoint; follow the exact next recorded concept. Review pace weekly, preserve depth-first teaching, and revise future targets with the learner when needed. No scope reduction or premature coding. Concept 7 — Availability remains NOT STARTED at the 2026-12-30 checkpoint and is the first lesson on 1 January.
 
 ## Cloud cost guardrails
 

@@ -16,7 +16,7 @@
 
 **Milestone 0 — Architecture Orientation and System HLD**
 
-**Learning status:** IN PROGRESS — Phase 1, Section 0.1; Concepts 1–6 verified; Concept 7 — Availability next.
+**Learning status:** IN PROGRESS — Phase 1, Section 0.1; Concepts 1–6 verified; Concept 7 — Availability NOT STARTED. Week 1 of `WEEKLY_ROADMAP_2027.md` begins on 2027-01-01.
 
 ## Reset Record
 
@@ -139,7 +139,7 @@ raw problem -> actors/actions -> business question -> rules/data -> consistency 
 
 **Milestone 0 → Phase 1 → Section 0.1 → Concept 7 — Availability.**
 
-Concepts 1–6 are verified; no reinforcement is currently required. On explicit `next`, teach Availability only: meaning, uptime/downtime, availability percentages (including 99.9% and 99.99%), high availability, redundancy, failover, planned/unplanned downtime, availability vs infrastructure cost and illustrative measurement boundaries. Follow the six-part concept structure, explain new terms before using them, ask understanding questions including a transfer example, and wait for answers and explicit `next` before Concept 8 — Reliability.
+Concepts 1–6 are verified; no reinforcement is currently required. On 2027-01-01 or when the learner next asks to continue, resume Week 1 of `WEEKLY_ROADMAP_2027.md`. The learner clarified on 2026-12-30 that Concept 7 has not started; do not credit any prior displayed lesson. Teach Availability from the beginning only: meaning, uptime/downtime, availability percentages (including 99.9% and 99.99%), high availability, redundancy, failover, planned/unplanned downtime, availability vs infrastructure cost and illustrative measurement boundaries. Follow the six-part concept structure, explain new terms before using them, ask understanding questions including a transfer example, and wait for answers and explicit `next` before Concept 8 — Reliability.
 
 Retain the 15-concept Section 0.1 working plan. No code or infrastructure work before Milestone 0 completion. During future implementation, follow the master curriculum's **Continuous practical engineering verification** requirement: connect taught quality attributes to actual code, executed tests and reproducible evidence as soon as applicable; do not claim unrun tests passed.
 
@@ -152,6 +152,8 @@ The master curriculum, repository, and project architecture decision history rem
 - **2026-12-19** — Checkpoint for restarted run: Concepts 1–3 verified; Concept 4 taught and assessed (5/6), targeted reinforcement pending on overload outcomes and non-proportional scaling. Learner chose to resume tomorrow. Recorded five-phase and 15-concept working plan in milestone status. No implementation or architecture decisions.
 
 - **2026-12-29** — Saved Concepts 4–6: horizontal scaling final reinforcement 2/2; elasticity 5.5/6 plus successful reinforcement; performance 6/6. Section 0.1 now 6/15 verified. Learner explicitly requested actual implementation-stage evaluation of scaling, performance and other engineering qualities. Added continuous practical engineering verification to the master curriculum without changing learning objectives, order, technology stack or project scope. No implementation/testing has started. Next: Concept 7 — Availability.
+
+- **2026-12-30** — Learner requested a weekly 10-month roadmap (2027-01-01–2027-10-31) and new-chat continuity; explicitly clarified Concept 7 NOT STARTED. Added `WEEKLY_ROADMAP_2027.md` and curriculum resume pointer. No new concept taught for credit or verified, no assignment, implementation, runtime test, or architecture decision; progress remains 6/15. Next: Week 1, Concept 7 — Availability from the beginning.
 
 ## Session Update Rule
 

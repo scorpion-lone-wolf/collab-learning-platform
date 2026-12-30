@@ -17,7 +17,7 @@
 
 **Milestone 0 — Architecture Orientation and System HLD**
 
-**Status:** IN PROGRESS — Phase 1, Section 0.1, Concept 7 — Availability next; no sections or milestones completed.
+**Status:** IN PROGRESS — Phase 1, Section 0.1, Concept 7 — Availability NOT STARTED; no sections or milestones completed. Week 1 begins 2027-01-01 per `WEEKLY_ROADMAP_2027.md`.
 
 ## Completed Milestones
 
@@ -119,6 +119,7 @@ The 15-concept plan presented on 2026-12-18 is a working breakdown for depth-fir
 - `docs/MASTER_CURRICULUM.md` — authoritative curriculum; learning scope and order unchanged;
   - **2026-12-12 update:** curriculum improved additively (no content removed): Response Levels clarification, canonical Learner-Specific Teaching Preferences, evidence format, Context Loading Map, §79.1 gap-fill microservice topics, §79.2 core path / pacing / cloud cost guardrails, extra common mistakes. Three sentences were reworded (tool-neutral wording; "taught in this conversation" now also counts `LEARNING_STATE.md`).
   - **2026-12-29 update:** added Continuous practical engineering verification under the production-grade definition of done; requires actual implementation-stage tests, measurable targets, reproducible evidence, before/after comparisons, honest blocked/deferred status, and integrated final verification within existing milestones and cost guardrails.
+- `docs/WEEKLY_ROADMAP_2027.md` — weekly pacing targets for 2027-01-01–2027-10-31, full required scope; not completion evidence;
 - `docs/MILESTONE_STATUS.md` — engineering and learning-position tracking;
 - `docs/LEARNING_STATE.md` — demonstrated learner understanding and next teaching step;
 - `docs/DECISIONS.md` — unchanged, currently no project-specific ADRs.
@@ -161,9 +162,13 @@ Follow the master curriculum's **Continuous practical engineering verification**
 
 **No code or infrastructure action yet.**
 
-**Exact next teaching step:** **Milestone 0 → Phase 1 → Section 0.1 → Concept 7 — Availability.** On explicit `next`, teach only this concept in depth and verify understanding before proceeding to Concept 8 — Reliability. See `LEARNING_STATE.md` for exact teaching scope.
+**Exact next teaching step:** **Milestone 0 → Phase 1 → Section 0.1 → Concept 7 — Availability.** On 2027-01-01 or when the learner asks to continue, begin Week 1 and teach Availability from the beginning; the learner explicitly clarified it has not started. Verify understanding and wait for explicit `next` before Concept 8 — Reliability. See `LEARNING_STATE.md` for exact teaching scope.
 
 Do not begin implementation before the required Milestone 0 assignment and completion gate. During applicable implementation milestones, execute and record practical engineering verification under the new curriculum requirement.
+
+## 2026-12-30 planning checkpoint
+
+Added the learner-requested ten-month weekly plan and new-chat resume instructions. Planning only: no concepts newly verified, no implementation or runtime tests, no project-specific ADR. Progress remains 6/15 (40% of Section 0.1); Concept 7 NOT STARTED. Dates are targets and the actual checkpoint controls progression.
 
 ## Session Update Rule
 
