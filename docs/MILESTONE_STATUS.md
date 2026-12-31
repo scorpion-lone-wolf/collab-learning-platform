@@ -17,7 +17,7 @@
 
 **Milestone 0 — Architecture Orientation and System HLD**
 
-**Status:** IN PROGRESS — Phase 1, Section 0.1, Concept 7 — Availability NOT STARTED; no sections or milestones completed. Week 1 begins 2027-01-01 per `WEEKLY_ROADMAP_2027.md`.
+**Status:** IN PROGRESS — Phase 1, Section 0.1, Concept 8 — Reliability NOT STARTED; no sections or milestones completed. Week 1 begins 2027-01-01 per `WEEKLY_ROADMAP_2027.md`; Availability already verified.
 
 ## Completed Milestones
 
@@ -31,13 +31,14 @@ No application or service implementation has started. The verified repository ro
 
 The learner requested a full restart on **2026-12-03**. Pre-reset learning remains uncredited; previous versions remain in Git history.
 
-New-run progress as of **2026-12-29**:
+New-run progress as of **2026-12-31**:
 - Concept 1 — Why do we need software architecture? Verified (4/4).
 - Concept 2 — Scalability. Verified after reinforcement (initial 3.5/4).
 - Concept 3 — Vertical scaling. Verified (4.5/5; requirements-driven scaling correction explained).
 - Concept 4 — Horizontal scaling. Verified (5/6 initially; final reinforcement 2/2 on capacity shortfall vs request failures and uneven workload distribution).
 - Concept 5 — Elasticity. Verified (5.5/6 plus successful reinforcement on post-sale over-provisioning and metric-driven scale-in).
 - Concept 6 — Performance — Latency and throughput. Verified (6/6; no further reinforcement required).
+- Concept 7 — Availability. Verified (initial 5/6, first reinforcement 7/8, final reinforcement 2/2; database single point of failure vs performance bottleneck, redundancy/failover and capacity reasoning demonstrated).
 - No application code, infrastructure, architecture artifacts, durable architecture decisions or milestone assignment.
 
 The authoritative curriculum's original learning scope, order, technology choices and project objectives are unchanged. An additive practical engineering verification requirement was introduced on 2026-12-29 at the learner's request.
@@ -102,7 +103,7 @@ The 15-concept plan presented on 2026-12-18 is a working breakdown for depth-fir
 | 4 | Horizontal scaling | Verified |
 | 5 | Elasticity | Verified |
 | 6 | Performance — Latency and throughput | Verified |
-| 7 | Availability | Pending |
+| 7 | Availability | Verified |
 | 8 | Reliability | Pending |
 | 9 | Fault tolerance | Pending |
 | 10 | Data consistency | Pending |
@@ -112,7 +113,7 @@ The 15-concept plan presented on 2026-12-18 is a working breakdown for depth-fir
 | 14 | Infrastructure cost and cost efficiency | Pending |
 | 15 | Architectural tradeoffs | Pending |
 
-**Progress:** 6/15 verified (40%); 0/6 Phase 1 sections complete; 0/21 Milestone 0 sections complete. Additional required curriculum topics must not be skipped.
+**Progress:** 7/15 verified (46.67%); 0/6 Phase 1 sections complete; 0/21 Milestone 0 sections complete. Additional required curriculum topics must not be skipped.
 
 ## Relevant Files / Components
 
@@ -131,7 +132,7 @@ No implementation files or infrastructure are active yet.
 - Inspected current repository files and branch content.
 - Verified that repository root contains only `docs/`.
 - Verified `DECISIONS.md` contains no project-specific architecture decisions.
-- New-run understanding checks: Concepts 1–6 verified (see `LEARNING_STATE.md` for evidence and reinforcement history).
+- New-run understanding checks: Concepts 1–7 verified (see `LEARNING_STATE.md` for evidence and reinforcement history).
 - No implementation tests exist to run at this stage.
 - 2026-12-12: verified repository still contains only `docs/`; documentation-only update, no progress change.
 
@@ -156,19 +157,23 @@ Follow the master curriculum's **Continuous practical engineering verification**
 
 ## Current Checkpoint
 
-**Phase 1 → Section 0.1 → Concept 7 — Availability (not started).** Six of 15 working concepts verified (40%). No application implementation or runtime tests performed. No pre-reset learning credited.
+**Phase 1 → Section 0.1 → Concept 8 — Reliability (not started).** Seven of 15 working concepts verified (46.67%). Week 1 (2027-01-01–07): 1/5 verified (20%), C8–11 remaining. No application implementation or runtime tests performed. No pre-reset learning credited.
 
 ## Next Engineering Step
 
 **No code or infrastructure action yet.**
 
-**Exact next teaching step:** **Milestone 0 → Phase 1 → Section 0.1 → Concept 7 — Availability.** On 2027-01-01 or when the learner asks to continue, begin Week 1 and teach Availability from the beginning; the learner explicitly clarified it has not started. Verify understanding and wait for explicit `next` before Concept 8 — Reliability. See `LEARNING_STATE.md` for exact teaching scope.
+**Exact next teaching step:** **Milestone 0 → Phase 1 → Section 0.1 → Concept 8 — Reliability (NOT STARTED).** Learner requested stopping on 2026-12-31. When explicitly asked to resume, teach Reliability from the beginning; verify understanding and wait for explicit `next` before Concept 9 — Fault tolerance. See `LEARNING_STATE.md` for exact teaching scope.
 
 Do not begin implementation before the required Milestone 0 assignment and completion gate. During applicable implementation milestones, execute and record practical engineering verification under the new curriculum requirement.
 
 ## 2026-12-30 planning checkpoint
 
 Added the learner-requested ten-month weekly plan and new-chat resume instructions. Planning only: no concepts newly verified, no implementation or runtime tests, no project-specific ADR. Progress remains 6/15 (40% of Section 0.1); Concept 7 NOT STARTED. Dates are targets and the actual checkpoint controls progression.
+
+## 2026-12-31 learning checkpoint
+
+Availability verified: initial 5/6 (corrected from 4.5/6), first reinforcement 7/8, final reinforcement 2/2. No mandatory reinforcement pending. Section 0.1: 7/15 (46.67%); Week 1 (2027-01-01–07) target: 1/5 (20%) verified before official start; Reliability, Fault tolerance, Data consistency and Security remain. Learner requested stopping today and saving progress. No code, infrastructure, runtime verification, milestone assignment, completed section/milestone or project-specific ADR. The historical 2026-12-30 starting checkpoint and weekly roadmap remain unchanged; actual checkpoint controls resumption. No change to syllabus or target dates.
 
 ## Session Update Rule
 

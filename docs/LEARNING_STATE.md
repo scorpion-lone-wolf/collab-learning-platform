@@ -16,7 +16,7 @@
 
 **Milestone 0 — Architecture Orientation and System HLD**
 
-**Learning status:** IN PROGRESS — Phase 1, Section 0.1; Concepts 1–6 verified; Concept 7 — Availability NOT STARTED. Week 1 of `WEEKLY_ROADMAP_2027.md` begins on 2027-01-01.
+**Learning status:** IN PROGRESS — Phase 1, Section 0.1; Concepts 1–7 verified; Concept 8 — Reliability NOT STARTED. Week 1 of `WEEKLY_ROADMAP_2027.md` begins on 2027-01-01 with Availability already verified.
 
 ## Reset Record
 
@@ -42,13 +42,16 @@ _Entry format:_ `- <concept> — <evidence type> — <YYYY-MM-DD> — Milestone 
 - Elasticity after a predictable sale: unnecessary running instances increase cost; safely reduce capacity using measured CPU/RAM and request demand, rather than retaining peak allocation — reinforcement answer, passed after partial Q6; refinements on residual workload and spare capacity explained — 2026-12-29 (checkpoint review) — Milestone 0, Section 0.1, Concept 5.
 - Latency vs throughput and requirement-driven choice; concurrency throughput calculation (2 vs 20 RPS with unchanged 500 ms latency); P95/P99 meaning and averages hiding slow requests; sustained excess demand vs failed-request count; measured scalability at target P95 and successful throughput; concurrent critical path and optimizing the slow required operation — six answers (6/6), including food-delivery transfer — 2026-12-29 — Milestone 0, Section 0.1, Concept 6.
 
+- Availability vs response latency; time-based availability calculation and target comparison (45 minutes in 30 days misses 99.9%); redundancy vs failover; business impact, acceptable downtime and cost-driven availability targets — initial answers Q1–Q3 and Q6 — 2026-12-31 — Milestone 0, Section 0.1, Concept 7.
+- Single point of failure vs performance bottleneck; database redundancy through a secondary kept updated from the primary and automatic/manual failover; capacity before/after failures, spare capacity and shortfall; failover does not fix insufficient capacity; low CPU can coexist with saturated disk and slow responses; demand above remaining capacity can cause delays or failures — reinforcement R1/R2 and final F1/F2 (2/2) — 2026-12-31 — Milestone 0, Section 0.1, Concept 7.
+
 ## Partially Understands
 
-No outstanding concept-level partial understanding requiring reinforcement at this checkpoint. Concepts 4 and 5 initially had partial answers and subsequently passed reinforcement; their history is preserved below.
+No outstanding concept-level partial understanding requiring reinforcement at this checkpoint. Concepts 4, 5 and 7 initially had partial answers and subsequently passed reinforcement; their history is preserved below.
 
 ## Needs Reinforcement
 
-No mandatory reinforcement pending. During later practical work revisit: elasticity can be manual or automatic; verify the whole system's capacity before pre-scaling; reduce capacity according to measured residual demand and safe draining; the average includes slow observations but can hide their distribution. These refinements were explained, not separately re-tested; do not claim independent verification beyond the answers recorded.
+No mandatory reinforcement pending. During later practical work revisit: elasticity can be manual or automatic; verify the whole system's capacity before pre-scaling; reduce capacity according to measured residual demand and safe draining; the average includes slow observations but can hide their distribution. For Availability, revisit time-based vs request-based measurement boundaries, planned maintenance exclusions, in-flight requests and failure-detection delay, secondary database update lag and safe primary recovery, and per-function availability targets during applicable implementation milestones. A 600 RPS capacity shortfall is not an exact failed-request count; this units refinement was reiterated after F2. These refinements were explained, not separately re-tested; do not claim independent verification beyond the answers recorded.
 
 ## Misconceptions / Weak Areas
 
@@ -59,6 +62,9 @@ No mandatory reinforcement pending. During later practical work revisit: elastic
 - Initially described elasticity as necessarily automatic; manual elasticity vs autoscaling clarified — answer Q1 — 2026-12-28 — Milestone 0, Section 0.1, Concept 5.
 - Said averages do not take the slowest requests into account; clarified that averages include them but can obscure distribution — answer Q3 — 2026-12-29 — Milestone 0, Section 0.1, Concept 6. Core percentile interpretation and reason averages mislead demonstrated.
 
+- Initially called the failed single database a bottleneck without performance evidence and gave only a vague investigation; later assumed 10% CPU ruled out bottlenecks — Concept 7 Q4, R1.A — 2026-12-31; resolved in R1.B/C and F1.
+- Initially called 500 RPS the remaining capacity instead of the shortfall after a failure (3,000 remaining vs 3,500 demand); later reversed the comparison in wording despite correct arithmetic — Concept 7 Q5, R2.E — 2026-12-31; resolved in R2.A–D and F2.
+
 ## Resolved Misconceptions
 
 - Poor performance at higher load with unchanged resources does not prove poor scalability; learner explained that increasing servers from one to four restored acceptable response time under four times the workload — reinforcement answer — 2026-12-19 (checkpoint review) — Milestone 0, Section 0.1, Concept 2.
@@ -68,6 +74,9 @@ No mandatory reinforcement pending. During later practical work revisit: elastic
 - Horizontal scaling is a requirements-driven option even with enough single-instance capacity — banking transfer answer Q6 — 2026-12-19 — Milestone 0, Section 0.1, Concept 4.
 - Elasticity must also release unnecessary resources after demand falls; learner identified over-provisioning cost and metric-driven scale-in — reinforcement answer — 2026-12-29 (checkpoint review) — Milestone 0, Section 0.1, Concept 5.
 
+- Availability: low CPU alone does not rule out a database bottleneck; a saturated disk can cause slow responses. A single database can be a single point of failure regardless of its performance; secondary database and failover reasoning demonstrated — R1.B/C and F1 — 2026-12-31 — Milestone 0, Section 0.1, Concept 7.
+- Availability capacity: remaining capacity 2,400 RPS is below demand 3,000 RPS; shortfall 600 RPS can cause delays or failures despite successful failover — R2.A–D and F2 — 2026-12-31 — Milestone 0, Section 0.1, Concept 7.
+
 ## Completed Understanding Checks
 
 - Concept 1 — 4/4, passed (2026-12-14).
@@ -76,6 +85,8 @@ No mandatory reinforcement pending. During later practical work revisit: elastic
 - Concept 4 — 5/6 (2026-12-19); Q1, Q2, Q3, Q6 correct; Q4 and Q5 partial. Initial reinforcement left Q1.C and Q2.C unresolved; final reinforcement 2/2 passed before Concept 5 (confirmed 2026-12-22).
 - Concept 5 — 5.5/6 (2026-12-28); Q6 partial. Post-sale over-provisioning/cost and metric-driven scale-in reinforcement passed before Concept 6 (confirmed at 2026-12-29 checkpoint).
 - Concept 6 — 6/6 (2026-12-29); passed, no further reinforcement required; minor average-latency wording correction explained.
+
+- Concept 7 — 5/6 initial (Q4/Q5 partial; original reported 4.5/6 corrected to the sum 5/6); first reinforcement 7/8 (R1.A/R2.E partial); final reinforcement 2/2, passed (2026-12-31). No mandatory reinforcement pending.
 
 ## Assignment History
 
@@ -91,9 +102,9 @@ No active milestone assignment yet.
 
 ## Current Checkpoint
 
-**Milestone 0 → Phase 1 — Architecture Fundamentals → Section 0.1 — Engineering problems and architecture pressures → Concept 7 — Availability (not started).**
+**Milestone 0 → Phase 1 — Architecture Fundamentals → Section 0.1 — Engineering problems and architecture pressures → Concept 8 — Reliability (not started).**
 
-Six of 15 working concepts verified (40%). No section or milestone completed. No implementation, performance tests, scaling experiments or architecture decisions performed. The new continuous practical verification requirement is a future implementation obligation, not completed work.
+Seven of 15 working concepts verified (46.67%). Week 1 target: 1/5 verified (20%; Availability), four remaining (Reliability, Fault tolerance, Data consistency, Security) as of 2026-12-31, before official Week 1 (2027-01-01–07). No section or milestone completed. No implementation, performance tests, scaling experiments or architecture decisions performed. The new continuous practical verification requirement is a future implementation obligation, not completed work.
 
 The agreed five-phase grouping and 15-concept working plan are recorded in `MILESTONE_STATUS.md` for consistent navigation, not as a replacement for the authoritative curriculum. Do not presume unverified concepts or technologies are understood.
 
@@ -137,9 +148,9 @@ raw problem -> actors/actions -> business question -> rules/data -> consistency 
 
 ## Next Teaching Step
 
-**Milestone 0 → Phase 1 → Section 0.1 → Concept 7 — Availability.**
+**Milestone 0 → Phase 1 → Section 0.1 → Concept 8 — Reliability (NOT STARTED).**
 
-Concepts 1–6 are verified; no reinforcement is currently required. On 2027-01-01 or when the learner next asks to continue, resume Week 1 of `WEEKLY_ROADMAP_2027.md`. The learner clarified on 2026-12-30 that Concept 7 has not started; do not credit any prior displayed lesson. Teach Availability from the beginning only: meaning, uptime/downtime, availability percentages (including 99.9% and 99.99%), high availability, redundancy, failover, planned/unplanned downtime, availability vs infrastructure cost and illustrative measurement boundaries. Follow the six-part concept structure, explain new terms before using them, ask understanding questions including a transfer example, and wait for answers and explicit `next` before Concept 8 — Reliability.
+Concepts 1–7 are verified; no mandatory reinforcement is pending. Learner requested stopping on 2026-12-31 after Availability. When the learner explicitly resumes, teach Reliability from the beginning only: the problem, dependable correct operation over a specified period/conditions, distinction from Availability, simple examples of failure and recovery, relevant business tradeoffs and project application. Follow the six-part concept structure, explain new terms before using them, ask understanding questions including a transfer example, and wait for demonstrated understanding and explicit `next` before Concept 9 — Fault tolerance. Week 1 planned dates are 2027-01-01–07; C7 is already verified; C8–11 remain. Do not skip concepts to match calendar dates.
 
 Retain the 15-concept Section 0.1 working plan. No code or infrastructure work before Milestone 0 completion. During future implementation, follow the master curriculum's **Continuous practical engineering verification** requirement: connect taught quality attributes to actual code, executed tests and reproducible evidence as soon as applicable; do not claim unrun tests passed.
 
@@ -154,6 +165,8 @@ The master curriculum, repository, and project architecture decision history rem
 - **2026-12-29** — Saved Concepts 4–6: horizontal scaling final reinforcement 2/2; elasticity 5.5/6 plus successful reinforcement; performance 6/6. Section 0.1 now 6/15 verified. Learner explicitly requested actual implementation-stage evaluation of scaling, performance and other engineering qualities. Added continuous practical engineering verification to the master curriculum without changing learning objectives, order, technology stack or project scope. No implementation/testing has started. Next: Concept 7 — Availability.
 
 - **2026-12-30** — Learner requested a weekly 10-month roadmap (2027-01-01–2027-10-31) and new-chat continuity; explicitly clarified Concept 7 NOT STARTED. Added `WEEKLY_ROADMAP_2027.md` and curriculum resume pointer. No new concept taught for credit or verified, no assignment, implementation, runtime test, or architecture decision; progress remains 6/15. Next: Week 1, Concept 7 — Availability from the beginning.
+
+- **2026-12-31** — Availability taught and verified before official Week 1. Initial 5/6 (corrected score), first reinforcement 7/8, final reinforcement 2/2. Resolved bottleneck vs single point of failure, database redundancy/failover, remaining capacity vs spare/shortfall and low CPU vs disk saturation. Section 0.1: 7/15 (46.67%); Week 1: 1/5 (20%), four concepts remain. Learner requested stopping today and saving Git checkpoint; next Concept 8 — Reliability NOT STARTED. No milestone assignment, implementation, runtime test or project-specific architecture decision. Weekly roadmap dates and scope unchanged.
 
 ## Session Update Rule
 
