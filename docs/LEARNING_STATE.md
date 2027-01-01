@@ -16,7 +16,7 @@
 
 **Milestone 0 — Architecture Orientation and System HLD**
 
-**Learning status:** IN PROGRESS — Phase 1, Section 0.1; Concepts 1–7 verified; Concept 8 — Reliability NOT STARTED. Week 1 of `WEEKLY_ROADMAP_2027.md` begins on 2027-01-01 with Availability already verified.
+**Learning status:** IN PROGRESS — Phase 1, Section 0.1; Concepts 1–7 verified; Concept 8 — Reliability taught, initial check 5/6, targeted reinforcement pending. Week 1 (2027-01-01–07): 1/5 concepts fully verified.
 
 ## Reset Record
 
@@ -45,13 +45,15 @@ _Entry format:_ `- <concept> — <evidence type> — <YYYY-MM-DD> — Milestone 
 - Availability vs response latency; time-based availability calculation and target comparison (45 minutes in 30 days misses 99.9%); redundancy vs failover; business impact, acceptable downtime and cost-driven availability targets — initial answers Q1–Q3 and Q6 — 2026-12-31 — Milestone 0, Section 0.1, Concept 7.
 - Single point of failure vs performance bottleneck; database redundancy through a secondary kept updated from the primary and automatic/manual failover; capacity before/after failures, spare capacity and shortfall; failover does not fix insufficient capacity; low CPU can coexist with saturated disk and slow responses; demand above remaining capacity can cause delays or failures — reinforcement R1/R2 and final F1/F2 (2/2) — 2026-12-31 — Milestone 0, Section 0.1, Concept 7.
 
+- Reliability vs time-based availability: fewer failures vs less downtime; shared software defects are not fixed by adding replicas; faster recovery improves availability without preventing the recurring fault; limited successful tests do not prove perfect production reliability, and workload/network/duplicate-request scenarios matter — Q1, Q3–Q5 — 2027-01-01 — Milestone 0, Section 0.1, Concept 8 (concept overall not yet verified).
+
 ## Partially Understands
 
-No outstanding concept-level partial understanding requiring reinforcement at this checkpoint. Concepts 4, 5 and 7 initially had partial answers and subsequently passed reinforcement; their history is preserved below.
+Concept 8 — Reliability: initial check 5/6 on 2027-01-01. Q1 and Q3–Q5 correct; Q2 and Q6 partial. Learner recalled MTBF/MTTR/availability formulas but did not evaluate results or convert minutes to hours. Correctly identified duplicate seat assignment as a reliability problem and explained loss of money/trust, but excluded availability categorically rather than recognizing that a correct-booking-based availability measure also counts failures. Concept 8 is not fully verified. Prior Concepts 4, 5 and 7 reinforcement history remains preserved.
 
 ## Needs Reinforcement
 
-No mandatory reinforcement pending. During later practical work revisit: elasticity can be manual or automatic; verify the whole system's capacity before pre-scaling; reduce capacity according to measured residual demand and safe draining; the average includes slow observations but can hide their distribution. For Availability, revisit time-based vs request-based measurement boundaries, planned maintenance exclusions, in-flight requests and failure-detection delay, secondary database update lag and safe primary recovery, and per-function availability targets during applicable implementation milestones. A 600 RPS capacity shortfall is not an exact failed-request count; this units refinement was reiterated after F2. These refinements were explained, not separately re-tested; do not claim independent verification beyond the answers recorded.
+Mandatory Concept 8 reinforcement pending: (R1) calculate MTBF, MTTR, convert to matching units, and compute availability; (R2) distinguish reachable website/time-based availability from successful-booking-based availability when a duplicate seat is assigned, and explain why more replicas with the same bug do not fix it. Corrections explained on 2027-01-01; learner has not yet answered reinforcement. During later practical work revisit: elasticity can be manual or automatic; verify the whole system's capacity before pre-scaling; reduce capacity according to measured residual demand and safe draining; the average includes slow observations but can hide their distribution. For Availability, revisit time-based vs request-based measurement boundaries, planned maintenance exclusions, in-flight requests and failure-detection delay, secondary database update lag and safe primary recovery, and per-function availability targets during applicable implementation milestones. A 600 RPS capacity shortfall is not an exact failed-request count; this units refinement was reiterated after F2. These refinements were explained, not separately re-tested; do not claim independent verification beyond the answers recorded.
 
 ## Misconceptions / Weak Areas
 
@@ -64,6 +66,8 @@ No mandatory reinforcement pending. During later practical work revisit: elastic
 
 - Initially called the failed single database a bottleneck without performance evidence and gave only a vague investigation; later assumed 10% CPU ruled out bottlenecks — Concept 7 Q4, R1.A — 2026-12-31; resolved in R1.B/C and F1.
 - Initially called 500 RPS the remaining capacity instead of the shortfall after a failure (3,000 remaining vs 3,500 demand); later reversed the comparison in wording despite correct arithmetic — Concept 7 Q5, R2.E — 2026-12-31; resolved in R2.A–D and F2.
+
+- Concept 8 Q2 — formulas recalled but arithmetic and same-unit conversion not demonstrated; Q6 — treated reachability as the only possible availability measurement (excluded request-level correctness); both explained, reinforcement pending — 2027-01-01.
 
 ## Resolved Misconceptions
 
@@ -88,6 +92,8 @@ No mandatory reinforcement pending. During later practical work revisit: elastic
 
 - Concept 7 — 5/6 initial (Q4/Q5 partial; original reported 4.5/6 corrected to the sum 5/6); first reinforcement 7/8 (R1.A/R2.E partial); final reinforcement 2/2, passed (2026-12-31). No mandatory reinforcement pending.
 
+- Concept 8 — initial 5/6 (2027-01-01): Q1, Q3, Q4, Q5 correct; Q2 and Q6 partial (0.5 each). Targeted reinforcement pending; no concept-level pass yet.
+
 ## Assignment History
 
 No milestone assignment has been submitted or graded in the restarted run.
@@ -102,9 +108,9 @@ No active milestone assignment yet.
 
 ## Current Checkpoint
 
-**Milestone 0 → Phase 1 — Architecture Fundamentals → Section 0.1 — Engineering problems and architecture pressures → Concept 8 — Reliability (not started).**
+**Milestone 0 → Phase 1 — Architecture Fundamentals → Section 0.1 — Engineering problems and architecture pressures → Concept 8 — Reliability (taught; reinforcement pending).**
 
-Seven of 15 working concepts verified (46.67%). Week 1 target: 1/5 verified (20%; Availability), four remaining (Reliability, Fault tolerance, Data consistency, Security) as of 2026-12-31, before official Week 1 (2027-01-01–07). No section or milestone completed. No implementation, performance tests, scaling experiments or architecture decisions performed. The new continuous practical verification requirement is a future implementation obligation, not completed work.
+Seven of 15 working concepts verified (46.67%). Week 1 target: 1/5 verified (20%; Availability), four not fully verified (Reliability reinforcement, Fault tolerance, Data consistency, Security) as of 2027-01-01, Week 1 Day 1. No section or milestone completed. No implementation, performance tests, scaling experiments or architecture decisions performed. The new continuous practical verification requirement is a future implementation obligation, not completed work.
 
 The agreed five-phase grouping and 15-concept working plan are recorded in `MILESTONE_STATUS.md` for consistent navigation, not as a replacement for the authoritative curriculum. Do not presume unverified concepts or technologies are understood.
 
@@ -144,13 +150,23 @@ raw problem -> actors/actions -> business question -> rules/data -> consistency 
 
 **Depth-over-breadth rule:** when forced to choose between covering more topics quickly and teaching the current concept thoroughly, choose thorough understanding of the current concept.
 
+### Plain-English, revision-friendly and interview-ready teaching (learner requirement, 2027-01-01)
+
+- Use easy, everyday English and short sentences throughout the explanation, not only in the summary. Start with a clear, memorable definition in simple words; define every unfamiliar term before using it.
+- Keep the existing six-part concept structure and depth-first teaching rules. Present one idea at a time, using small familiar real-life examples and concrete examples from this project. Explain why it matters, how it works and what goes wrong; avoid unnecessarily complex wording, oversized diagrams, repetitive prose and decorative UI. Add detail where it genuinely helps understanding, not for length.
+- Provide a compact, standalone revision-notes section for each concept that can be copied into personal notes and understood months later: simple definition, key points, one memorable example, relevant formulas/units and distinctions, common mistake or practical implication, and a one- or two-sentence interview-ready explanation. Use simple comparison tables only when helpful. Explain every calculation step and keep units consistent.
+- Teach for durable understanding and interview/system-design transfer, not memorization alone. Keep the existing understanding questions, honest grading, targeted reinforcement, practical verification and explicit `next` gate. Simpler language must not remove technical depth, mandatory topics or engineering requirements.
+
+
 **Transfer question (addition):** where it fits, end an architecture concept with one short question applying the same reasoning to a different system (e.g. food delivery, banking, ticket booking), to check the principle and not only this project's answer.
 
 ## Next Teaching Step
 
-**Milestone 0 → Phase 1 → Section 0.1 → Concept 8 — Reliability (NOT STARTED).**
+**Milestone 0 → Phase 1 → Section 0.1 → Concept 8 — Reliability: targeted reinforcement (Q2 and Q6).**
 
-Concepts 1–7 are verified; no mandatory reinforcement is pending. Learner requested stopping on 2026-12-31 after Availability. When the learner explicitly resumes, teach Reliability from the beginning only: the problem, dependable correct operation over a specified period/conditions, distinction from Availability, simple examples of failure and recovery, relevant business tradeoffs and project application. Follow the six-part concept structure, explain new terms before using them, ask understanding questions including a transfer example, and wait for demonstrated understanding and explicit `next` before Concept 9 — Fault tolerance. Week 1 planned dates are 2027-01-01–07; C7 is already verified; C8–11 remain. Do not skip concepts to match calendar dates.
+On 2027-01-02 or when the learner resumes, first ask the following two checks in simple English: R1: 120 operating hours, three failures, total restoration time 90 minutes; calculate MTBF (hours), MTTR (minutes and hours), and estimated availability using matching units. R2: a railway booking site is reachable all day but sometimes assigns one seat to two passengers; distinguish reliability, reachability and correctly completed booking-based availability, and explain why extra replicas running the same bug do not solve it. Evaluate strictly and reinforce any gap. Only after both points are demonstrated and the learner explicitly says `next`, teach Concept 9 — Fault tolerance from the beginning. Learner requested no Concept 9 today and plans it tomorrow; do not credit it as started.
+
+Use the newly saved plain-English, revision-friendly and interview-ready teaching requirements. Week 1 (2027-01-01–07): Availability verified; Reliability pending reinforcement; Fault tolerance, Data consistency and Security not started. Suggested pacing: Jan 2 reliability reinforcement and, after passing and explicit next, fault tolerance; Jan 3 rest or catch-up; Jan 4 data consistency; Jan 5 security; Jan 6 reinforcement; Jan 7 weekly review/buffer. This daily suggestion is not a new committed deadline or a permission to skip gaps.
 
 Retain the 15-concept Section 0.1 working plan. No code or infrastructure work before Milestone 0 completion. During future implementation, follow the master curriculum's **Continuous practical engineering verification** requirement: connect taught quality attributes to actual code, executed tests and reproducible evidence as soon as applicable; do not claim unrun tests passed.
 
@@ -167,6 +183,8 @@ The master curriculum, repository, and project architecture decision history rem
 - **2026-12-30** — Learner requested a weekly 10-month roadmap (2027-01-01–2027-10-31) and new-chat continuity; explicitly clarified Concept 7 NOT STARTED. Added `WEEKLY_ROADMAP_2027.md` and curriculum resume pointer. No new concept taught for credit or verified, no assignment, implementation, runtime test, or architecture decision; progress remains 6/15. Next: Week 1, Concept 7 — Availability from the beginning.
 
 - **2026-12-31** — Availability taught and verified before official Week 1. Initial 5/6 (corrected score), first reinforcement 7/8, final reinforcement 2/2. Resolved bottleneck vs single point of failure, database redundancy/failover, remaining capacity vs spare/shortfall and low CPU vs disk saturation. Section 0.1: 7/15 (46.67%); Week 1: 1/5 (20%), four concepts remain. Learner requested stopping today and saving Git checkpoint; next Concept 8 — Reliability NOT STARTED. No milestone assignment, implementation, runtime test or project-specific architecture decision. Weekly roadmap dates and scope unchanged.
+
+- **2027-01-01** — Week 1 Day 1: Concept 8 Reliability taught, initial 5/6; Q2 calculation/unit conversion and Q6 measurement-boundary clarification pending verification. Learner requested stopping today, doing Concept 9 tomorrow, saving progress and improving teaching language/definitions/examples/notes for long-term revision and interviews. Added permanent plain-English revision-friendly teaching requirements to the curriculum and mirrored them here; no learning scope/order/gates changed. Verified progress remains 7/15 (46.67%), Week 1 1/5 (20%). No implementation, tests, assignment or project-specific ADR. Next: two targeted Reliability questions, then Fault tolerance only after verified answers and explicit next. Weekly roadmap targets unchanged.
 
 ## Session Update Rule
 

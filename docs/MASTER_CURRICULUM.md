@@ -168,6 +168,14 @@ If a reply must teach a prerequisite before the current concept (Step N-0 in the
 
 **Depth-over-breadth rule:** when forced to choose between covering more topics quickly and teaching the current concept thoroughly, choose thorough understanding of the current concept.
 
+### Plain-English, revision-friendly and interview-ready teaching (learner requirement, 2027-01-01)
+
+- Use easy, everyday English and short sentences throughout the explanation, not only in the summary. Start with a clear, memorable definition in simple words; define every unfamiliar term before using it.
+- Keep the existing six-part concept structure and depth-first teaching rules. Present one idea at a time, using small familiar real-life examples and concrete examples from this project. Explain why it matters, how it works and what goes wrong; avoid unnecessarily complex wording, oversized diagrams, repetitive prose and decorative UI. Add detail where it genuinely helps understanding, not for length.
+- Provide a compact, standalone revision-notes section for each concept that can be copied into personal notes and understood months later: simple definition, key points, one memorable example, relevant formulas/units and distinctions, common mistake or practical implication, and a one- or two-sentence interview-ready explanation. Use simple comparison tables only when helpful. Explain every calculation step and keep units consistent.
+- Teach for durable understanding and interview/system-design transfer, not memorization alone. Keep the existing understanding questions, honest grading, targeted reinforcement, practical verification and explicit `next` gate. Simpler language must not remove technical depth, mandatory topics or engineering requirements.
+
+
 ### Architecture reasoning path (show it explicitly for architecture/design topics)
 
 ```text
