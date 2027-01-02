@@ -16,7 +16,7 @@
 
 **Milestone 0 — Architecture Orientation and System HLD**
 
-**Learning status:** IN PROGRESS — Phase 1, Section 0.1; Concepts 1–7 verified; Concept 8 — Reliability taught, initial check 5/6, targeted reinforcement pending. Week 1 (2027-01-01–07): 1/5 concepts fully verified.
+**Learning status:** IN PROGRESS — Phase 1, Section 0.1; Concepts 1–9 verified; Concept 10 — Data consistency NOT STARTED. Week 1 (2027-01-01–07): 3/5 concepts fully verified (60%).
 
 ## Reset Record
 
@@ -45,15 +45,19 @@ _Entry format:_ `- <concept> — <evidence type> — <YYYY-MM-DD> — Milestone 
 - Availability vs response latency; time-based availability calculation and target comparison (45 minutes in 30 days misses 99.9%); redundancy vs failover; business impact, acceptable downtime and cost-driven availability targets — initial answers Q1–Q3 and Q6 — 2026-12-31 — Milestone 0, Section 0.1, Concept 7.
 - Single point of failure vs performance bottleneck; database redundancy through a secondary kept updated from the primary and automatic/manual failover; capacity before/after failures, spare capacity and shortfall; failover does not fix insufficient capacity; low CPU can coexist with saturated disk and slow responses; demand above remaining capacity can cause delays or failures — reinforcement R1/R2 and final F1/F2 (2/2) — 2026-12-31 — Milestone 0, Section 0.1, Concept 7.
 
-- Reliability vs time-based availability: fewer failures vs less downtime; shared software defects are not fixed by adding replicas; faster recovery improves availability without preventing the recurring fault; limited successful tests do not prove perfect production reliability, and workload/network/duplicate-request scenarios matter — Q1, Q3–Q5 — 2027-01-01 — Milestone 0, Section 0.1, Concept 8 (concept overall not yet verified).
+- Reliability vs time-based availability: fewer failures vs less downtime; shared software defects are not fixed by adding replicas; faster recovery improves availability without preventing the recurring fault; limited successful tests do not prove perfect production reliability, and workload/network/duplicate-request scenarios matter — Q1, Q3–Q5 — 2027-01-01 — Milestone 0, Section 0.1, Concept 8 (concept subsequently verified by final reinforcement).
+
+- Reliability: MTBF 120/3 = 40 hours, MTTR 90/3 = 30 minutes = 0.5 hours, estimated availability 98.76%; incorrect seat bookings affect correctness-based availability even when the website is reachable; extra replicas with the same bug do not help — final reinforcement R1/R2 (2/2), completed after the 2027-01-01 save and before the 2027-01-02 lesson — Milestone 0, Section 0.1, Concept 8.
+- Fault tolerance despite a component failure (restaurant with multiple chefs); continued service vs crash/restart; remaining capacity 3,000 RPS vs demand 3,500 RPS, shortfall 500 RPS and possible delays/failures; isolate notification failure from purchases and allow later notification delivery — Q1–Q4 — 2027-01-02 — Milestone 0, Section 0.1, Concept 9.
+- Fault tolerance: uncertain payment outcome must not be inferred from enrollment; pending state and user communication until provider confirmation via webhook or periodic status query; graceful degradation isolates payment failure, preserves browsing/studying and blocks new purchases while payment is unavailable — final reinforcement R1/R2 (2/2) — 2027-01-02 — Milestone 0, Section 0.1, Concept 9. Idempotency keys and repeat-safe webhook processing explained as further refinements, not independently verified or implemented.
 
 ## Partially Understands
 
-Concept 8 — Reliability: initial check 5/6 on 2027-01-01. Q1 and Q3–Q5 correct; Q2 and Q6 partial. Learner recalled MTBF/MTTR/availability formulas but did not evaluate results or convert minutes to hours. Correctly identified duplicate seat assignment as a reliability problem and explained loss of money/trust, but excluded availability categorically rather than recognizing that a correct-booking-based availability measure also counts failures. Concept 8 is not fully verified. Prior Concepts 4, 5 and 7 reinforcement history remains preserved.
+No outstanding concept-level partial understanding requiring mandatory reinforcement. Concepts 4, 5, 7, 8 and 9 initially had partial answers and subsequently passed reinforcement; their history is preserved below.
 
 ## Needs Reinforcement
 
-Mandatory Concept 8 reinforcement pending: (R1) calculate MTBF, MTTR, convert to matching units, and compute availability; (R2) distinguish reachable website/time-based availability from successful-booking-based availability when a duplicate seat is assigned, and explain why more replicas with the same bug do not fix it. Corrections explained on 2027-01-01; learner has not yet answered reinforcement. During later practical work revisit: elasticity can be manual or automatic; verify the whole system's capacity before pre-scaling; reduce capacity according to measured residual demand and safe draining; the average includes slow observations but can hide their distribution. For Availability, revisit time-based vs request-based measurement boundaries, planned maintenance exclusions, in-flight requests and failure-detection delay, secondary database update lag and safe primary recovery, and per-function availability targets during applicable implementation milestones. A 600 RPS capacity shortfall is not an exact failed-request count; this units refinement was reiterated after F2. These refinements were explained, not separately re-tested; do not claim independent verification beyond the answers recorded.
+No mandatory reinforcement pending. During later practical work revisit: elasticity can be manual or automatic; verify the whole system's capacity before pre-scaling; reduce capacity according to measured residual demand and safe draining; the average includes slow observations but can hide their distribution. For Availability, revisit time-based vs request-based measurement boundaries, planned maintenance exclusions, in-flight requests and failure-detection delay, secondary database update lag and safe primary recovery, and per-function availability targets during applicable implementation milestones. A 600 RPS capacity shortfall is not an exact failed-request count; this units refinement was reiterated after F2. For Fault tolerance, revisit durable notification work, idempotency keys on payment attempts where supported, repeat-safe webhook handling, actual detection/changeover disruption and failure limits. These refinements were explained, not separately re-tested; do not claim independent verification beyond the answers recorded.
 
 ## Misconceptions / Weak Areas
 
@@ -67,7 +71,9 @@ Mandatory Concept 8 reinforcement pending: (R1) calculate MTBF, MTTR, convert to
 - Initially called the failed single database a bottleneck without performance evidence and gave only a vague investigation; later assumed 10% CPU ruled out bottlenecks — Concept 7 Q4, R1.A — 2026-12-31; resolved in R1.B/C and F1.
 - Initially called 500 RPS the remaining capacity instead of the shortfall after a failure (3,000 remaining vs 3,500 demand); later reversed the comparison in wording despite correct arithmetic — Concept 7 Q5, R2.E — 2026-12-31; resolved in R2.A–D and F2.
 
-- Concept 8 Q2 — formulas recalled but arithmetic and same-unit conversion not demonstrated; Q6 — treated reachability as the only possible availability measurement (excluded request-level correctness); both explained, reinforcement pending — 2027-01-01.
+- Concept 8 Q2 — formulas recalled but arithmetic and same-unit conversion not demonstrated; Q6 — treated reachability as the only possible availability measurement (excluded request-level correctness); both explained on 2027-01-01 and resolved by final reinforcement before Concept 9.
+
+- Concept 9 Q5 — initially relied on existing purchase/enrollment check before retrying an uncertain payment; Q6 — initially omitted safe handling of failed payment processing. Resolved through pending-state/provider-status verification and isolating payment failure while disabling new purchases — 2027-01-02.
 
 ## Resolved Misconceptions
 
@@ -81,6 +87,9 @@ Mandatory Concept 8 reinforcement pending: (R1) calculate MTBF, MTTR, convert to
 - Availability: low CPU alone does not rule out a database bottleneck; a saturated disk can cause slow responses. A single database can be a single point of failure regardless of its performance; secondary database and failover reasoning demonstrated — R1.B/C and F1 — 2026-12-31 — Milestone 0, Section 0.1, Concept 7.
 - Availability capacity: remaining capacity 2,400 RPS is below demand 3,000 RPS; shortfall 600 RPS can cause delays or failures despite successful failover — R2.A–D and F2 — 2026-12-31 — Milestone 0, Section 0.1, Concept 7.
 
+- Reliability: matching MTBF/MTTR units, correctly calculating availability and recognizing that incorrect bookings reduce correctness-based availability — final reinforcement 2/2, confirmed before Concept 9 on 2027-01-02 — Milestone 0, Section 0.1, Concept 8.
+- Fault tolerance: enrollment absence cannot establish payment failure; retain pending status, check provider outcome, and do not allow new purchases during payment outage while unaffected features continue — final reinforcement 2/2 — 2027-01-02 — Milestone 0, Section 0.1, Concept 9.
+
 ## Completed Understanding Checks
 
 - Concept 1 — 4/4, passed (2026-12-14).
@@ -92,7 +101,9 @@ Mandatory Concept 8 reinforcement pending: (R1) calculate MTBF, MTTR, convert to
 
 - Concept 7 — 5/6 initial (Q4/Q5 partial; original reported 4.5/6 corrected to the sum 5/6); first reinforcement 7/8 (R1.A/R2.E partial); final reinforcement 2/2, passed (2026-12-31). No mandatory reinforcement pending.
 
-- Concept 8 — initial 5/6 (2027-01-01): Q1, Q3, Q4, Q5 correct; Q2 and Q6 partial (0.5 each). Targeted reinforcement pending; no concept-level pass yet.
+- Concept 8 — initial 5/6 (2027-01-01): Q1, Q3, Q4, Q5 correct; Q2 and Q6 partial (0.5 each). Final reinforcement 2/2 passed after the 2027-01-01 checkpoint and before Concept 9 on 2027-01-02.
+
+- Concept 9 — initial 5/6 (2027-01-02): Q1–Q4 correct; Q5/Q6 partial. Final reinforcement 2/2 passed (2027-01-02); no mandatory reinforcement pending. Learner authorized Git update upon passing.
 
 ## Assignment History
 
@@ -108,9 +119,9 @@ No active milestone assignment yet.
 
 ## Current Checkpoint
 
-**Milestone 0 → Phase 1 — Architecture Fundamentals → Section 0.1 — Engineering problems and architecture pressures → Concept 8 — Reliability (taught; reinforcement pending).**
+**Milestone 0 → Phase 1 — Architecture Fundamentals → Section 0.1 — Engineering problems and architecture pressures → Concept 10 — Data consistency (not started).**
 
-Seven of 15 working concepts verified (46.67%). Week 1 target: 1/5 verified (20%; Availability), four not fully verified (Reliability reinforcement, Fault tolerance, Data consistency, Security) as of 2027-01-01, Week 1 Day 1. No section or milestone completed. No implementation, performance tests, scaling experiments or architecture decisions performed. The new continuous practical verification requirement is a future implementation obligation, not completed work.
+Nine of 15 working concepts verified (60%). Week 1 target: 3/5 verified (60%; Availability, Reliability, Fault tolerance), two remaining (Data consistency, Security) as of 2027-01-02, Week 1 Day 2. No section or milestone completed. No implementation, performance tests, scaling experiments or architecture decisions performed. The new continuous practical verification requirement is a future implementation obligation, not completed work.
 
 The agreed five-phase grouping and 15-concept working plan are recorded in `MILESTONE_STATUS.md` for consistent navigation, not as a replacement for the authoritative curriculum. Do not presume unverified concepts or technologies are understood.
 
@@ -162,11 +173,11 @@ raw problem -> actors/actions -> business question -> rules/data -> consistency 
 
 ## Next Teaching Step
 
-**Milestone 0 → Phase 1 → Section 0.1 → Concept 8 — Reliability: targeted reinforcement (Q2 and Q6).**
+**Milestone 0 → Phase 1 → Section 0.1 → Concept 10 — Data consistency (NOT STARTED).**
 
-On 2027-01-02 or when the learner resumes, first ask the following two checks in simple English: R1: 120 operating hours, three failures, total restoration time 90 minutes; calculate MTBF (hours), MTTR (minutes and hours), and estimated availability using matching units. R2: a railway booking site is reachable all day but sometimes assigns one seat to two passengers; distinguish reliability, reachability and correctly completed booking-based availability, and explain why extra replicas running the same bug do not solve it. Evaluate strictly and reinforce any gap. Only after both points are demonstrated and the learner explicitly says `next`, teach Concept 9 — Fault tolerance from the beginning. Learner requested no Concept 9 today and plans it tomorrow; do not credit it as started.
+Concepts 1–9 verified; no mandatory reinforcement pending. When the learner explicitly says `next` or asks to start Data consistency, teach it from the beginning using the six-part structure and plain-English, revision-friendly, interview-ready teaching rules. Explain correct data according to business rules, related records and copies agreeing as required, simple examples of inconsistent payment/enrollment or duplicate seat assignment, why temporary differences can be acceptable for some operations but not others, and project implications/tradeoffs. Introduce unfamiliar terms before use; defer detailed distributed consistency mechanisms and service boundary decisions to their authoritative curriculum sections. Ask understanding questions including transfer to another system; verify and wait for explicit `next` before Concept 11 — Security.
 
-Use the newly saved plain-English, revision-friendly and interview-ready teaching requirements. Week 1 (2027-01-01–07): Availability verified; Reliability pending reinforcement; Fault tolerance, Data consistency and Security not started. Suggested pacing: Jan 2 reliability reinforcement and, after passing and explicit next, fault tolerance; Jan 3 rest or catch-up; Jan 4 data consistency; Jan 5 security; Jan 6 reinforcement; Jan 7 weekly review/buffer. This daily suggestion is not a new committed deadline or a permission to skip gaps.
+Week 1 (2027-01-01–07): Availability, Reliability and Fault tolerance verified; Data consistency and Security not started. Suggested pacing remains Jan 3 rest/catch-up, Jan 4 Data consistency, Jan 5 Security, Jan 6 revision/reinforcement, Jan 7 weekly review/buffer. Dates are targets, not permission to skip prerequisites.
 
 Retain the 15-concept Section 0.1 working plan. No code or infrastructure work before Milestone 0 completion. During future implementation, follow the master curriculum's **Continuous practical engineering verification** requirement: connect taught quality attributes to actual code, executed tests and reproducible evidence as soon as applicable; do not claim unrun tests passed.
 
@@ -185,6 +196,8 @@ The master curriculum, repository, and project architecture decision history rem
 - **2026-12-31** — Availability taught and verified before official Week 1. Initial 5/6 (corrected score), first reinforcement 7/8, final reinforcement 2/2. Resolved bottleneck vs single point of failure, database redundancy/failover, remaining capacity vs spare/shortfall and low CPU vs disk saturation. Section 0.1: 7/15 (46.67%); Week 1: 1/5 (20%), four concepts remain. Learner requested stopping today and saving Git checkpoint; next Concept 8 — Reliability NOT STARTED. No milestone assignment, implementation, runtime test or project-specific architecture decision. Weekly roadmap dates and scope unchanged.
 
 - **2027-01-01** — Week 1 Day 1: Concept 8 Reliability taught, initial 5/6; Q2 calculation/unit conversion and Q6 measurement-boundary clarification pending verification. Learner requested stopping today, doing Concept 9 tomorrow, saving progress and improving teaching language/definitions/examples/notes for long-term revision and interviews. Added permanent plain-English revision-friendly teaching requirements to the curriculum and mirrored them here; no learning scope/order/gates changed. Verified progress remains 7/15 (46.67%), Week 1 1/5 (20%). No implementation, tests, assignment or project-specific ADR. Next: two targeted Reliability questions, then Fault tolerance only after verified answers and explicit next. Weekly roadmap targets unchanged.
+
+- **2027-01-02** — Saved Reliability final reinforcement 2/2 (answered after Jan 1 save, confirmed before today's lesson) and Fault tolerance initial 5/6 + final reinforcement 2/2. Concepts 1–9 verified, Section 0.1 9/15 (60%); Week 1 3/5 (60%). Learner demonstrated pending payment and provider-status verification, notification fault isolation and graceful degradation. No mandatory reinforcement; idempotency keys/repeat-safe webhooks and durable notification delivery remain future implementation topics, not verified practical work. Learner reiterated that payment mechanisms must be implemented and tested in the actual project, not taught as theory alone; existing curriculum mandates payment lifecycle, webhook verification, idempotency, scheduled reconciliation and practical engineering verification. No architecture decision, code, test or assignment. Next Concept 10 — Data consistency NOT STARTED. Weekly roadmap unchanged.
 
 ## Session Update Rule
 

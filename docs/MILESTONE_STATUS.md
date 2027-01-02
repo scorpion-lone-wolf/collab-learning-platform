@@ -17,7 +17,7 @@
 
 **Milestone 0 — Architecture Orientation and System HLD**
 
-**Status:** IN PROGRESS — Phase 1, Section 0.1, Concept 8 — Reliability taught, reinforcement pending; no sections or milestones completed. Week 1 (2027-01-01–07) per `WEEKLY_ROADMAP_2027.md`: Availability verified.
+**Status:** IN PROGRESS — Phase 1, Section 0.1, Concept 10 — Data consistency NOT STARTED; no sections or milestones completed. Week 1 (2027-01-01–07) per `WEEKLY_ROADMAP_2027.md`: Availability, Reliability and Fault tolerance verified.
 
 ## Completed Milestones
 
@@ -31,7 +31,7 @@ No application or service implementation has started. The verified repository ro
 
 The learner requested a full restart on **2026-12-03**. Pre-reset learning remains uncredited; previous versions remain in Git history.
 
-New-run progress as of **2027-01-01**:
+New-run progress as of **2027-01-02**:
 - Concept 1 — Why do we need software architecture? Verified (4/4).
 - Concept 2 — Scalability. Verified after reinforcement (initial 3.5/4).
 - Concept 3 — Vertical scaling. Verified (4.5/5; requirements-driven scaling correction explained).
@@ -39,7 +39,8 @@ New-run progress as of **2027-01-01**:
 - Concept 5 — Elasticity. Verified (5.5/6 plus successful reinforcement on post-sale over-provisioning and metric-driven scale-in).
 - Concept 6 — Performance — Latency and throughput. Verified (6/6; no further reinforcement required).
 - Concept 7 — Availability. Verified (initial 5/6, first reinforcement 7/8, final reinforcement 2/2; database single point of failure vs performance bottleneck, redundancy/failover and capacity reasoning demonstrated).
-- Concept 8 — Reliability. Taught; initial check 5/6 (Q2/Q6 partial). MTBF/MTTR arithmetic and unit conversion, and correct-booking-based availability distinction require reinforcement. Not fully verified.
+- Concept 8 — Reliability. Verified (initial 5/6; final reinforcement 2/2 on matching time units, availability calculation and correctness-based availability, confirmed before Concept 9).
+- Concept 9 — Fault tolerance. Verified (initial 5/6; final reinforcement 2/2 on uncertain payment outcomes, pending status/provider verification, and graceful degradation that preserves unaffected course features while blocking new purchases).
 - No application code, infrastructure, architecture artifacts, durable architecture decisions or milestone assignment.
 
 The authoritative curriculum's original learning scope, order, technology choices and project objectives are unchanged. An additive practical engineering verification requirement was introduced on 2026-12-29 at the learner's request.
@@ -105,8 +106,8 @@ The 15-concept plan presented on 2026-12-18 is a working breakdown for depth-fir
 | 5 | Elasticity | Verified |
 | 6 | Performance — Latency and throughput | Verified |
 | 7 | Availability | Verified |
-| 8 | Reliability | Taught — reinforcement pending |
-| 9 | Fault tolerance | Pending |
+| 8 | Reliability | Verified |
+| 9 | Fault tolerance | Verified |
 | 10 | Data consistency | Pending |
 | 11 | Security | Pending |
 | 12 | Maintainability | Pending |
@@ -114,7 +115,7 @@ The 15-concept plan presented on 2026-12-18 is a working breakdown for depth-fir
 | 14 | Infrastructure cost and cost efficiency | Pending |
 | 15 | Architectural tradeoffs | Pending |
 
-**Progress:** 7/15 verified (46.67%); 0/6 Phase 1 sections complete; 0/21 Milestone 0 sections complete. Additional required curriculum topics must not be skipped.
+**Progress:** 9/15 verified (60%); 0/6 Phase 1 sections complete; 0/21 Milestone 0 sections complete. Additional required curriculum topics must not be skipped.
 
 ## Relevant Files / Components
 
@@ -133,7 +134,7 @@ No implementation files or infrastructure are active yet.
 - Inspected current repository files and branch content.
 - Verified that repository root contains only `docs/`.
 - Verified `DECISIONS.md` contains no project-specific architecture decisions.
-- New-run understanding checks: Concepts 1–7 verified; Concept 8 initial 5/6, targeted reinforcement pending (see `LEARNING_STATE.md` for evidence and reinforcement history).
+- New-run understanding checks: Concepts 1–9 verified; Concepts 8 and 9 initial 5/6 each, final reinforcement 2/2 each (see `LEARNING_STATE.md` for evidence and reinforcement history).
 - No implementation tests exist to run at this stage.
 - 2026-12-12: verified repository still contains only `docs/`; documentation-only update, no progress change.
 
@@ -158,13 +159,13 @@ Follow the master curriculum's **Continuous practical engineering verification**
 
 ## Current Checkpoint
 
-**Phase 1 → Section 0.1 → Concept 8 — Reliability (taught; reinforcement pending).** Seven of 15 working concepts verified (46.67%). Week 1 (2027-01-01–07): 1/5 verified (20%), C8–11 remaining. No application implementation or runtime tests performed. No pre-reset learning credited.
+**Phase 1 → Section 0.1 → Concept 10 — Data consistency (not started).** Nine of 15 working concepts verified (60%). Week 1 (2027-01-01–07): 3/5 verified (60%), C10–11 remaining. No application implementation or runtime tests performed. No pre-reset learning credited.
 
 ## Next Engineering Step
 
 **No code or infrastructure action yet.**
 
-**Exact next teaching step:** **Milestone 0 → Phase 1 → Section 0.1 → Concept 8 — Reliability reinforcement.** Learner requested stopping on 2027-01-01 and doing Concept 9 tomorrow. First assess the two pending questions (MTBF/MTTR arithmetic with matching units and request-based availability vs reachability in a duplicate-seat booking), then teach Concept 9 — Fault tolerance only after passing and explicit `next`. See `LEARNING_STATE.md` for exact questions and suggested weekly pacing. Follow the new simple-English, revision-friendly, interview-ready teaching requirements.
+**Exact next teaching step:** **Milestone 0 → Phase 1 → Section 0.1 → Concept 10 — Data consistency (NOT STARTED).** No mandatory reinforcement pending. Teach from the beginning only when learner explicitly asks to continue; verify understanding and wait for explicit `next` before Concept 11 — Security. Follow simple-English, revision-friendly, interview-ready teaching requirements and project application. See `LEARNING_STATE.md` for precise scope and suggested pacing.
 
 Do not begin implementation before the required Milestone 0 assignment and completion gate. During applicable implementation milestones, execute and record practical engineering verification under the new curriculum requirement.
 
@@ -179,6 +180,10 @@ Availability verified: initial 5/6 (corrected from 4.5/6), first reinforcement 7
 ## 2027-01-01 learning checkpoint
 
 Week 1 Day 1: Reliability taught and initially assessed 5/6; Q2/Q6 reinforcement pending. Verified section progress unchanged at 7/15 (46.67%); Week 1 1/5 (20%); four concepts not yet fully verified, three not started. Learner asked to stop and do Fault tolerance tomorrow after the reinforcement gate. Curriculum updated additively with simple English, memorable definitions and examples, compact revision notes and interview-ready explanations, without changing mandatory content, technical depth, gates, technology or timeline. No code/infrastructure, runtime testing, milestone assignment or architecture decisions. Weekly roadmap unchanged; daily pacing suggested in learning state.
+
+## 2027-01-02 learning checkpoint
+
+Reliability and Fault tolerance verified, each initial 5/6 plus final reinforcement 2/2. Section 0.1 9/15 (60%); Week 1 3/5 (60%). Data consistency and Security remain; Concept 10 not started. No mandatory reinforcement pending. Payment pending-state and provider-status reconciliation, and isolation of payment and notification failures, were learning examples, not adopted project-specific ADRs or implementation evidence. Learner reaffirmed real implementation and testing of these applicable mechanisms; existing curriculum and continuous practical verification requirements cover them. No code, tests, assignment, completed section or milestone. Weekly roadmap and master curriculum unchanged.
 
 ## Session Update Rule
 
